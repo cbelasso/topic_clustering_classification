@@ -1,0 +1,629 @@
+{
+  "cluster": {
+    "name": "Conference Operations",
+    "definition": "Organizational execution, planning, management, and communications of the conference event itself.",
+    "boundary": "Feedback about how the conference was run and organized—not about venue/facilities, products, or people performance.",
+    "evaluation_axis": "Was the event well-organized? Did organizers effectively manage logistics and communications?",
+    "topics_count": 5,
+    "ambiguities": [
+      {
+        "id": 1,
+        "name": "TechZone vs Technology",
+        "description": "TechZone is a managed exhibition space (event area). Technology refers to technical infrastructure/equipment.",
+        "resolution": "TechZone is about the space and vendor participation. Technical equipment goes to Technology & Tools."
+      },
+      {
+        "id": 2,
+        "name": "Messaging & Awareness vs Learning Content",
+        "description": "Messaging & Awareness is operational announcements. Learning & Content is educational materials.",
+        "resolution": "Only score operational communication in working clusters. Educational content is parked."
+      }
+    ],
+    "subcategories": [
+      "Conference Organization",
+      "Registration & Check-in",
+      "Scheduling & Agenda",
+      "Communications & Announcements",
+      "Exhibition Space"
+    ],
+    "key_operational_aspects": [
+      "Event logistics",
+      "Schedule management",
+      "Attendee communication",
+      "Registration process",
+      "Exhibition coordination",
+      "Event execution quality",
+      "Overall event organization"
+    ],
+    "related_disambiguation": [
+      "speakers_vs_experts.md (People cluster)",
+      "techzone_operations.md (TechZone vs Technology)",
+      "messaging_vs_learning.md (Messaging vs Learning)"
+    ]
+  },
+  "topics": [
+    {
+      "name": "Conference",
+      "definition": "General event organization, overall conference quality, and execution—used only for feedback about general organization/quality that doesn't fit specific topics (Registration, Scheduling, Messaging, TechZone).",
+      "order": 1,
+      "sentiment_tendency": "positive/negative (mixed)",
+      "sub_elements": [
+        "Overall Event Organization",
+        "Event Execution Quality",
+        "General Coordination"
+      ],
+      "includes": [
+        "Overall organization quality",
+        "General event execution",
+        "Well-run/poorly-run event comments",
+        "Event coordination (general)",
+        "Overall conference experience (operations perspective)"
+      ],
+      "excludes": [
+        "Specific registration process → Conference Registration",
+        "Specific scheduling/agenda → Conference Scheduling",
+        "Specific communication → Messaging & Awareness",
+        "Venue/facilities/comfort → Venue & Hospitality",
+        "Technology infrastructure → Technology & Tools",
+        "Staff evaluation (as individuals) → People cluster",
+        "General emotional impact → Overall Experience & Impact (v7 category)"
+      ],
+      "keywords": [
+        "well-organized",
+        "well-run",
+        "poorly-organized",
+        "disorganized",
+        "event execution",
+        "event quality",
+        "coordination",
+        "well-executed",
+        "smoothly run",
+        "event management"
+      ],
+      "examples": [
+        {
+          "comment": "An excellent event well run and engaging for participants.",
+          "excerpt": "An excellent event well run and engaging for participants",
+          "reasoning": "General conference organization and quality—no specific aspect mentioned",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The conference was exceptionally well-organized and executed.",
+          "excerpt": "The conference was exceptionally well-organized and executed",
+          "reasoning": "Overall event organization quality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "This year's event felt poorly coordinated and rushed.",
+          "excerpt": "This year's event felt poorly coordinated and rushed",
+          "reasoning": "General event execution quality",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "The event was efficiently managed from start to finish.",
+          "excerpt": "The event was efficiently managed from start to finish",
+          "reasoning": "Overall event management quality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "I appreciated how smoothly the entire conference was organized.",
+          "excerpt": "how smoothly the entire conference was organized",
+          "reasoning": "General organization quality",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "Check-in was quick and easy.",
+          "reason": "Specific registration process → Conference Registration"
+        },
+        {
+          "comment": "The agenda was well-balanced.",
+          "reason": "Specific scheduling/agenda → Conference Scheduling"
+        },
+        {
+          "comment": "Communications about changes were clear.",
+          "reason": "Specific operational communication → Messaging & Awareness"
+        },
+        {
+          "comment": "The venue was spacious and comfortable.",
+          "reason": "Physical facility/comfort → Venue & Hospitality"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Conference (general) vs Specific Aspects",
+          "description": "Use Conference ONLY for general/overall feedback. If mentioning specific aspects (registration, scheduling, messaging, TechZone), classify to those specific topics instead.",
+          "example_positive": "\"The conference was well-organized\" → Conference (general)",
+          "example_negative": "\"Registration was smooth\" → Conference Registration (specific aspect)"
+        },
+        {
+          "rule_id": 2,
+          "title": "Organization vs Venue/Facility",
+          "description": "Organization = how event was run/managed. Venue = physical facility quality/comfort. Don't confuse operational quality with facility quality.",
+          "example_positive": "\"Event execution was excellent\" → Conference (operations)",
+          "example_negative": "\"The venue was comfortable\" → Venue & Hospitality (facility)"
+        },
+        {
+          "rule_id": 3,
+          "title": "Event Quality vs Emotional Impact",
+          "description": "Organization = how it was run. Emotional/holistic impact = how it made you feel professionally/personally.",
+          "example_positive": "\"The conference was well-coordinated\" → Conference (operations)",
+          "example_negative": "\"I left feeling motivated and energized\" → Overall Experience & Impact (holistic)"
+        }
+      ]
+    },
+    {
+      "name": "Conference Registration",
+      "definition": "Sign-up process, check-in experience, badge pickup, ticketing, and registration administration.",
+      "order": 2,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Registration Process",
+        "Check-in Experience",
+        "Badge/Ticket Handling",
+        "Registration Administration"
+      ],
+      "includes": [
+        "Registration process",
+        "Check-in experience",
+        "Badge pickup",
+        "Ticketing process",
+        "Registration desk",
+        "Sign-up issues/problems",
+        "Registration confirmation",
+        "Attendee onboarding (registration stage)"
+      ],
+      "excludes": [
+        "General event organization → Conference",
+        "Schedule viewing in app → Application/Software (Technology & Tools)",
+        "Venue facilities → Venue & Hospitality",
+        "Registration staff (as individuals) → People cluster"
+      ],
+      "keywords": [
+        "registration",
+        "check-in",
+        "badge",
+        "ticket",
+        "sign-up",
+        "registration desk",
+        "check-in process",
+        "onboarding",
+        "registration line",
+        "badge pickup"
+      ],
+      "examples": [
+        {
+          "comment": "The registration process was quick and efficient.",
+          "excerpt": "The registration process was quick and efficient",
+          "reasoning": "Registration process quality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Check-in was smooth and we got our badges immediately.",
+          "excerpt": "Check-in was smooth and we got our badges immediately",
+          "reasoning": "Check-in and badge pickup experience",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "There was a long line at registration and it took forever.",
+          "excerpt": "There was a long line at registration and it took forever",
+          "reasoning": "Registration process bottleneck",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "The sign-up process was confusing and I had issues with my ticket.",
+          "excerpt": "The sign-up process was confusing and I had issues with my ticket",
+          "reasoning": "Registration and ticketing problems",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Registration confirmation was sent promptly and was very clear.",
+          "excerpt": "Registration confirmation was sent promptly and was very clear",
+          "reasoning": "Registration administration",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The staff at registration were friendly and helpful.",
+          "reason": "Evaluates people (staff) → People cluster / Staff"
+        },
+        {
+          "comment": "The conference app showed my ticket.",
+          "reason": "Technology/app functionality → Application/Software"
+        },
+        {
+          "comment": "The venue had a nice registration area.",
+          "reason": "Physical facility → Venue & Hospitality"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Registration Process vs Staff Performance",
+          "description": "Registration = process/procedure quality. Staff = individuals' helpfulness/professionalism. Don't conflate procedural issues with people.",
+          "example_positive": "\"Registration process was quick\" → Conference Registration",
+          "example_negative": "\"The registration staff were friendly\" → Staff (People cluster)"
+        },
+        {
+          "rule_id": 2,
+          "title": "Check-in vs General Organization",
+          "description": "Check-in = specific registration experience. General organization = overall event.",
+          "example_positive": "\"Check-in was easy\" → Conference Registration",
+          "example_negative": "\"Conference was well-organized\" → Conference (general)"
+        },
+        {
+          "rule_id": 3,
+          "title": "Registration vs Registration App Display",
+          "description": "Registration process = sign-up/check-in procedure. Viewing tickets/confirmations in app = Application/Software.",
+          "example_positive": "\"Sign-up was straightforward\" → Conference Registration",
+          "example_negative": "\"App showed my ticket\" → Application/Software"
+        }
+      ]
+    },
+    {
+      "name": "Conference Scheduling",
+      "definition": "Session timing, agenda planning, schedule structure, session conflicts, time management, and program flow.",
+      "order": 3,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Session Timing",
+        "Agenda Planning",
+        "Schedule Conflicts",
+        "Time Management",
+        "Program Structure"
+      ],
+      "includes": [
+        "Session timing",
+        "Workshop scheduling",
+        "Agenda planning",
+        "Schedule structure",
+        "Time slots",
+        "Schedule conflicts",
+        "Session duration",
+        "Start/end times",
+        "Program flow",
+        "Session placement"
+      ],
+      "excludes": [
+        "General event organization → Conference",
+        "Session content quality → Session Content & Learning (v7 category)",
+        "Viewing schedule in app → Application/Software (Technology & Tools)",
+        "Venue layout/navigation → Venue & Hospitality"
+      ],
+      "keywords": [
+        "schedule",
+        "scheduling",
+        "timing",
+        "agenda",
+        "session time",
+        "start time",
+        "duration",
+        "conflict",
+        "overlap",
+        "workshop timing",
+        "time slot",
+        "program flow"
+      ],
+      "examples": [
+        {
+          "comment": "The agenda had good balance with enough break time.",
+          "excerpt": "The agenda had good balance with enough break time",
+          "reasoning": "Agenda planning and time allocation",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Sessions were too spread out over the day.",
+          "excerpt": "Sessions were too spread out over the day",
+          "reasoning": "Schedule structure and timing",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "There were many sessions I wanted to attend that conflicted with each other.",
+          "excerpt": "There were many sessions I wanted to attend that conflicted with each other",
+          "reasoning": "Schedule conflicts in agenda",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Sessions started and ended on time, which was great.",
+          "excerpt": "Sessions started and ended on time",
+          "reasoning": "Session timing adherence",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "I'd prefer workshops to start on Saturday afternoon and continue through Sunday.",
+          "excerpt": "workshops to start on Saturday afternoon and continue through Sunday",
+          "reasoning": "Scheduling preference/timing suggestion",
+          "sentiment": "neutral"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The sessions were informative and well-presented.",
+          "reason": "Session content quality → Session Content & Learning"
+        },
+        {
+          "comment": "Finding the correct session room was difficult.",
+          "reason": "Venue navigation/signage → Venue & Hospitality or Messaging & Awareness"
+        },
+        {
+          "comment": "The conference was well-organized.",
+          "reason": "General organization → Conference (unless specifically about timing)"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Scheduling vs General Organization",
+          "description": "Scheduling = specific timing/agenda/session placement. General organization = overall event quality.",
+          "example_positive": "\"Workshops should start Saturday\" → Conference Scheduling",
+          "example_negative": "\"Conference was well-organized\" → Conference"
+        },
+        {
+          "rule_id": 2,
+          "title": "Schedule vs Session Content",
+          "description": "Scheduling = when/where sessions are. Content = what's taught/presented.",
+          "example_positive": "\"Scheduling conflicted with other sessions I wanted\" → Conference Scheduling",
+          "example_negative": "\"Sessions were informative\" → Session Content & Learning"
+        },
+        {
+          "rule_id": 3,
+          "title": "Timing Feedback vs Venue Navigation",
+          "description": "Scheduling = time management/session placement. Venue navigation = finding rooms/signage.",
+          "example_positive": "\"Too many sessions at same time\" → Conference Scheduling",
+          "example_negative": "\"Hard to find the room\" → Venue & Hospitality or Messaging & Awareness"
+        }
+      ]
+    },
+    {
+      "name": "Messaging & Awareness",
+      "definition": "Operational communications, announcements, updates, signage, and information clarity about event logistics and logistics-related announcements to attendees.",
+      "order": 4,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Communication Clarity",
+        "Announcements & Updates",
+        "Signage & Directions",
+        "Information Accessibility",
+        "Pre-event Communications"
+      ],
+      "includes": [
+        "Conference communication",
+        "Announcements",
+        "Email updates",
+        "Pre-conference communications",
+        "Event updates",
+        "Signage",
+        "Directional signs",
+        "Information clarity",
+        "Messaging about sessions/locations",
+        "Communication timeliness"
+      ],
+      "excludes": [
+        "Educational content/materials → Learning & Content (parked)",
+        "WiFi password visibility → Wi-Fi (Technology & Tools)",
+        "General event organization → Conference",
+        "Physical signage quality (venue) → Venue & Hospitality"
+      ],
+      "keywords": [
+        "communication",
+        "announcement",
+        "update",
+        "messaging",
+        "awareness",
+        "signage",
+        "directions",
+        "information",
+        "email",
+        "message",
+        "communicate",
+        "clear",
+        "confused",
+        "didn't know"
+      ],
+      "examples": [
+        {
+          "comment": "The pre-conference communications were clear and timely.",
+          "excerpt": "The pre-conference communications were clear and timely",
+          "reasoning": "Pre-event communication quality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "We received helpful announcements about schedule changes.",
+          "excerpt": "We received helpful announcements about schedule changes",
+          "reasoning": "Event updates and announcements",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "There was confusion about where meals were being held.",
+          "excerpt": "There was confusion about where meals were being held",
+          "reasoning": "Information clarity and signage",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "The messaging about logistics was helpful and easy to understand.",
+          "excerpt": "The messaging about logistics was helpful and easy to understand",
+          "reasoning": "Communication clarity about event logistics",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "I didn't know which room to go to—signage was unclear.",
+          "excerpt": "I didn't know which room to go to—signage was unclear",
+          "reasoning": "Directional information and signage clarity",
+          "sentiment": "negative"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The workshop materials were comprehensive and helpful.",
+          "reason": "Educational content → Learning & Content (parked)"
+        },
+        {
+          "comment": "WiFi password should be posted more prominently.",
+          "reason": "WiFi-specific issue → Wi-Fi (Technology & Tools)"
+        },
+        {
+          "comment": "The overall event was well-organized.",
+          "reason": "General organization → Conference"
+        },
+        {
+          "comment": "The venue layout made navigation difficult.",
+          "reason": "Physical facility/layout → Venue & Hospitality"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Messaging vs Learning Content",
+          "description": "Messaging = operational announcements/logistics communication. Learning = educational materials/content.",
+          "example_positive": "\"Announcements about schedule changes were clear\" → Messaging & Awareness",
+          "example_negative": "\"Workshop materials were excellent\" → Learning & Content (parked)"
+        },
+        {
+          "rule_id": 2,
+          "title": "Messaging vs WiFi Password",
+          "description": "WiFi password visibility = specific WiFi access issue. Messaging = general communication/signage.",
+          "example_positive": "\"Signage about room locations was unclear\" → Messaging & Awareness",
+          "example_negative": "\"WiFi password should be more visible\" → Wi-Fi"
+        },
+        {
+          "rule_id": 3,
+          "title": "Communication vs General Organization",
+          "description": "Messaging = specific communication quality. General org = overall event execution.",
+          "example_positive": "\"Updates were timely and clear\" → Messaging & Awareness",
+          "example_negative": "\"Conference was well-run\" → Conference"
+        },
+        {
+          "rule_id": 4,
+          "title": "Directional Signage vs Venue Facility",
+          "description": "Messaging = content of signage/directions. Venue = physical facility quality/aesthetics.",
+          "example_positive": "\"Signage about where to go was unclear\" → Messaging & Awareness",
+          "example_negative": "\"The venue layout was confusing\" → Venue & Hospitality (if about physical layout)"
+        }
+      ]
+    },
+    {
+      "name": "TechZone",
+      "definition": "Technology showcase area, demonstration zone, technology exhibition space, and vendor participation—as a managed event area/space, not as technology infrastructure.",
+      "order": 5,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "TechZone Space & Layout",
+        "Demo Stations",
+        "Vendor Participation",
+        "Exhibition Quality"
+      ],
+      "includes": [
+        "TechZone area",
+        "Technology showcase",
+        "Demo stations",
+        "Demo zone",
+        "Tech exhibition space",
+        "Product demo area",
+        "Vendor demos",
+        "Exhibition experience",
+        "Vendor participation"
+      ],
+      "excludes": [
+        "Technology itself (equipment/tools) → Technology & Tools",
+        "Commercial products themselves → Products & Services",
+        "Sessions about technology → Session Content & Learning (v7 category)",
+        "Venue/facility quality → Venue & Hospitality"
+      ],
+      "keywords": [
+        "TechZone",
+        "tech zone",
+        "demo",
+        "demonstration",
+        "vendor",
+        "exhibition",
+        "showcase",
+        "demo station",
+        "vendor booth",
+        "technology showcase"
+      ],
+      "examples": [
+        {
+          "comment": "The TechZone had great demos and vendor participation.",
+          "excerpt": "The TechZone had great demos and vendor participation",
+          "reasoning": "TechZone area experience and vendor engagement",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The technology showcase space was well-executed and engaging.",
+          "excerpt": "The technology showcase space was well-executed and engaging",
+          "reasoning": "TechZone space organization and experience",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The demo stations were difficult to navigate.",
+          "excerpt": "The demo stations were difficult to navigate",
+          "reasoning": "TechZone layout and navigation",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "There weren't enough vendor demos this year.",
+          "excerpt": "There weren't enough vendor demos this year",
+          "reasoning": "Vendor participation and exhibition quality",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "The exhibition area was well-organized with interesting demos.",
+          "excerpt": "The exhibition area was well-organized with interesting demos",
+          "reasoning": "TechZone organization and content",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The A/V equipment in the demo booth worked well.",
+          "reason": "Technology equipment → Technology & Tools"
+        },
+        {
+          "comment": "The Blue software demo was impressive.",
+          "reason": "Commercial product feedback → Products & Services"
+        },
+        {
+          "comment": "The session about emerging technologies was informative.",
+          "reason": "Session content → Session Content & Learning"
+        },
+        {
+          "comment": "The venue had a nice space for the technology showcase.",
+          "reason": "Venue facility quality → Venue & Hospitality"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "TechZone (space) vs Technology (equipment)",
+          "description": "TechZone = exhibition space as managed event area. Technology = A/V equipment, projectors, etc.",
+          "example_positive": "\"TechZone demos were great\" → TechZone",
+          "example_negative": "\"A/V equipment in the booth worked well\" → Technology & Tools"
+        },
+        {
+          "rule_id": 2,
+          "title": "TechZone (area) vs Commercial Products",
+          "description": "TechZone = the exhibition space and vendor participation. Products = the commercial products themselves.",
+          "example_positive": "\"TechZone space was well-organized\" → TechZone",
+          "example_negative": "\"Blue software is powerful\" → Products & Services"
+        },
+        {
+          "rule_id": 3,
+          "title": "TechZone (managed area) vs Technology Sessions",
+          "description": "TechZone = exhibition area/demos. Sessions = educational content about technology.",
+          "example_positive": "\"Demo stations were engaging\" → TechZone",
+          "example_negative": "\"Session on emerging tech was informative\" → Session Content & Learning"
+        },
+        {
+          "rule_id": 4,
+          "title": "TechZone (exhibition) vs Venue (facility)",
+          "description": "TechZone = content/organization of exhibition area. Venue = physical facility/comfort.",
+          "example_positive": "\"Vendor demos were impressive\" → TechZone",
+          "example_negative": "\"Exhibition room was too crowded\" → Venue & Hospitality"
+        }
+      ]
+    }
+  ]
+}
