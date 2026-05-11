@@ -1,0 +1,304 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Metadata Schema for Topic Classification",
+  "description": "Schema for cluster and topic metadata used in templated prompt generation",
+  "type": "object",
+  "required": ["cluster", "topics"],
+  "additionalProperties": false,
+  "properties": {
+    "cluster": {
+      "type": "object",
+      "description": "Cluster-level metadata",
+      "required": ["name", "definition", "boundary", "evaluation_axis", "topics_count"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Cluster name",
+          "minLength": 3
+        },
+        "definition": {
+          "type": "string",
+          "description": "Semantic definition of the cluster",
+          "minLength": 50
+        },
+        "boundary": {
+          "type": "string",
+          "description": "Clear statement of what's IN vs OUT",
+          "minLength": 30
+        },
+        "evaluation_axis": {
+          "type": "string",
+          "description": "Primary evaluation question",
+          "minLength": 10
+        },
+        "topics_count": {
+          "type": "integer",
+          "description": "Number of topics in cluster",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "ambiguities": {
+          "type": "array",
+          "description": "Known disambiguation challenges",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "description", "resolution"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 5
+              },
+              "description": {
+                "type": "string",
+                "minLength": 20
+              },
+              "resolution": {
+                "type": "string",
+                "minLength": 20
+              }
+            }
+          }
+        },
+        "subcategories": {
+          "type": "array",
+          "description": "Optional organizational sub-groupings",
+          "items": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "key_products": {
+          "type": "array",
+          "description": "Key products to monitor (for Products cluster)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "key_technology": {
+          "type": "array",
+          "description": "Key technologies to monitor (for Technology cluster)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "key_operational_aspects": {
+          "type": "array",
+          "description": "Key operational aspects to monitor (for Operations cluster)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "key_hospitality_aspects": {
+          "type": "array",
+          "description": "Key hospitality aspects to monitor (for Venue cluster)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "key_people_traits": {
+          "type": "array",
+          "description": "Key people traits to evaluate (for People cluster)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related_disambiguation": {
+          "type": "array",
+          "description": "References to boundary case documentation",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "description": "Array of topic metadata objects",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "definition",
+          "order",
+          "includes",
+          "excludes",
+          "keywords",
+          "examples",
+          "counter_examples",
+          "critical_rules"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Topic name",
+            "minLength": 3
+          },
+          "definition": {
+            "type": "string",
+            "description": "Clear semantic definition of the topic",
+            "minLength": 50
+          },
+          "order": {
+            "type": "integer",
+            "description": "Display order within cluster",
+            "minimum": 1
+          },
+          "sentiment_tendency": {
+            "type": "string",
+            "description": "Expected sentiment direction",
+            "enum": ["positive", "negative", "positive/negative", "mixed", "neutral"]
+          },
+          "sub_elements": {
+            "type": "array",
+            "description": "Optional hierarchical breakdown",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "includes": {
+            "type": "array",
+            "description": "Explicit inclusion guidance",
+            "minItems": 5,
+            "maxItems": 15,
+            "items": {
+              "type": "string",
+              "minLength": 5
+            }
+          },
+          "excludes": {
+            "type": "array",
+            "description": "Explicit exclusion guidance with target topic",
+            "minItems": 5,
+            "maxItems": 15,
+            "items": {
+              "type": "string",
+              "minLength": 10
+            }
+          },
+          "keywords": {
+            "type": "array",
+            "description": "Keywords for pattern matching",
+            "minItems": 8,
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          "examples": {
+            "type": "array",
+            "description": "Annotated examples",
+            "minItems": 4,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["comment", "excerpt", "reasoning", "sentiment"],
+              "additionalProperties": false,
+              "properties": {
+                "comment": {
+                  "type": "string",
+                  "description": "Full comment text",
+                  "minLength": 10
+                },
+                "excerpt": {
+                  "type": "string",
+                  "description": "Extracted span from comment",
+                  "minLength": 5
+                },
+                "reasoning": {
+                  "type": "string",
+                  "description": "Why this excerpt belongs to this topic",
+                  "minLength": 10
+                },
+                "sentiment": {
+                  "type": "string",
+                  "description": "Sentiment of the excerpt",
+                  "enum": ["positive", "negative", "neutral", "mixed"]
+                }
+              }
+            }
+          },
+          "counter_examples": {
+            "type": "array",
+            "description": "Negative examples with explanations",
+            "minItems": 3,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["comment", "reason"],
+              "additionalProperties": false,
+              "properties": {
+                "comment": {
+                  "type": "string",
+                  "description": "Example that should NOT be classified here",
+                  "minLength": 10
+                },
+                "reason": {
+                  "type": "string",
+                  "description": "Why this should be classified elsewhere",
+                  "minLength": 10
+                }
+              }
+            }
+          },
+          "critical_rules": {
+            "type": "array",
+            "description": "Structured disambiguation rules",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": [
+                "rule_id",
+                "title",
+                "description",
+                "example_positive",
+                "example_negative"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "rule_id": {
+                  "type": "integer",
+                  "description": "Unique rule ID within topic",
+                  "minimum": 1
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Short rule title",
+                  "minLength": 5
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Detailed explanation",
+                  "minLength": 20
+                },
+                "example_positive": {
+                  "type": "string",
+                  "description": "Instance where rule applies correctly",
+                  "minLength": 10
+                },
+                "example_negative": {
+                  "type": "string",
+                  "description": "Instance where rule helps avoid error",
+                  "minLength": 10
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
