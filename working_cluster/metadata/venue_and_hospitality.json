@@ -1,0 +1,548 @@
+{
+  "cluster": {
+    "name": "Venue & Hospitality",
+    "definition": "Physical environment, comfort, facilities, accommodations, and hospitality services at the conference.",
+    "boundary": "Feedback about the conference facility itself, accommodations, food/beverages, and the host city as a destination—not conference operations or logistics.",
+    "evaluation_axis": "Is it comfortable? Is it welcoming? Is this a good destination?",
+    "topics_count": 4,
+    "ambiguities": [
+      {
+        "id": 1,
+        "name": "Conference Venue vs Location (City)",
+        "description": "Venue is about the building/facility. Location is about the city as a destination.",
+        "resolution": "Distinguish by what aspect is being evaluated: facility quality vs city appeal/culture."
+      }
+    ],
+    "subcategories": [
+      "Facility & Infrastructure",
+      "Accommodations",
+      "Hospitality & Food",
+      "Destination Appeal"
+    ],
+    "key_hospitality_aspects": [
+      "Facility quality and comfort",
+      "Building layout and accessibility",
+      "Accommodations and lodging",
+      "Meal quality and catering",
+      "Venue amenities",
+      "City attractions and culture",
+      "Overall guest experience"
+    ],
+    "related_disambiguation": [
+      "venue_vs_location.md (Facility vs destination distinction)"
+    ]
+  },
+  "topics": [
+    {
+      "name": "Conference Venue",
+      "definition": "Building/facility quality, layout, accessibility, comfort, and infrastructure—NOT city appeal. Evaluate the conference center/building itself.",
+      "order": 1,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Facility Quality",
+        "Room Layout & Space",
+        "Accessibility",
+        "Comfort Conditions",
+        "Facility Amenities"
+      ],
+      "includes": [
+        "Venue facility quality",
+        "Building design/layout",
+        "Meeting room quality",
+        "Facility accessibility",
+        "Temperature/climate control",
+        "Cleanliness",
+        "Lighting",
+        "Seating comfort",
+        "Venue layout navigation",
+        "Space adequacy",
+        "Acoustics"
+      ],
+      "excludes": [
+        "City as destination → Location (City)",
+        "Hotel/lodging quality → Hotel",
+        "Food/catering → Food/Beverages",
+        "Conference operations → Conference Operations",
+        "Technology/WiFi → Technology & Tools",
+        "Venue staff → People cluster"
+      ],
+      "keywords": [
+        "venue",
+        "building",
+        "facility",
+        "conference center",
+        "room",
+        "meeting room",
+        "layout",
+        "space",
+        "spacious",
+        "cramped",
+        "comfortable",
+        "temperature",
+        "accessible",
+        "cleanliness",
+        "clean",
+        "dirty",
+        "modern",
+        "dated",
+        "facility quality"
+      ],
+      "examples": [
+        {
+          "comment": "The venue was spacious and well-organized with excellent meeting rooms.",
+          "excerpt": "The venue was spacious and well-organized with excellent meeting rooms",
+          "reasoning": "Facility design, space quality, and room quality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The conference center was clean, modern, and very accessible.",
+          "excerpt": "The conference center was clean, modern, and very accessible",
+          "reasoning": "Facility cleanliness, quality, and accessibility",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The building layout made it hard to navigate between sessions.",
+          "excerpt": "The building layout made it hard to navigate between sessions",
+          "reasoning": "Facility layout and navigation difficulty",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Restrooms were inadequate and the temperature was uncomfortable.",
+          "excerpt": "Restrooms were inadequate and the temperature was uncomfortable",
+          "reasoning": "Facility amenities and comfort conditions",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "The meeting rooms had excellent lighting and acoustics.",
+          "excerpt": "The meeting rooms had excellent lighting and acoustics",
+          "reasoning": "Facility quality and comfort features",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The city had great architecture and vibrant culture.",
+          "reason": "City appeal/culture → Location (City)"
+        },
+        {
+          "comment": "The hotel rooms were comfortable and spacious.",
+          "reason": "Accommodations → Hotel"
+        },
+        {
+          "comment": "Catering was excellent and there were good food options.",
+          "reason": "Food quality → Food/Beverages"
+        },
+        {
+          "comment": "The venue was in a great location with lots of restaurants nearby.",
+          "reason": "City amenities/location appeal → Location (City) (when location is primary aspect)"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Venue (Building) vs Location (City)",
+          "description": "Venue = the conference building/facility itself. Location = city as destination (attractions, culture, vibe).",
+          "example_positive": "\"The venue had excellent meeting rooms\" → Conference Venue",
+          "example_negative": "\"The city was vibrant with great attractions\" → Location (City)"
+        },
+        {
+          "rule_id": 2,
+          "title": "Venue Facility vs Hotel Accommodations",
+          "description": "Venue = conference building facilities. Hotel = lodging/sleeping accommodations.",
+          "example_positive": "\"The conference center had comfortable seating\" → Conference Venue",
+          "example_negative": "\"Hotel room was spacious and clean\" → Hotel"
+        },
+        {
+          "rule_id": 3,
+          "title": "Venue Layout vs City Location",
+          "description": "Venue layout = building navigation/design. City location = geographic/destination choice.",
+          "example_positive": "\"The venue layout made it easy to move between sessions\" → Conference Venue",
+          "example_negative": "\"The location was perfect for international attendees\" → Location (City)"
+        },
+        {
+          "rule_id": 4,
+          "title": "Ambiguous: Both Venue and Location",
+          "description": "When both aspects mentioned, classify by PRIMARY EMPHASIS. If truly equal, can score both topics.",
+          "example_positive": "\"The venue in Barcelona was beautiful with great architecture\" → Location (City) (primary)",
+          "example_negative": "\"Conference facility was excellent but the city had limited attractions\" → Conference Venue (primary)"
+        }
+      ]
+    },
+    {
+      "name": "Hotel",
+      "definition": "Lodging accommodations, guest rooms, room quality, and hotel services—NOT the building conference facility.",
+      "order": 2,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Room Quality",
+        "Accommodations",
+        "Hotel Services",
+        "Comfort & Amenities"
+      ],
+      "includes": [
+        "Hotel accommodations",
+        "Guest room quality",
+        "Room cleanliness",
+        "Room comfort",
+        "Bed quality",
+        "Lodging experience",
+        "Hotel amenities",
+        "Hotel service",
+        "Room service",
+        "Hotel facilities",
+        "Room size"
+      ],
+      "excludes": [
+        "Conference building/facility → Conference Venue",
+        "Hotel staff → People cluster",
+        "Dining/meals → Food/Beverages",
+        "City as destination → Location (City)",
+        "Hotel location/nearby attractions → Location (City)"
+      ],
+      "keywords": [
+        "hotel",
+        "room",
+        "guest room",
+        "accommodations",
+        "lodging",
+        "bed",
+        "hotel room",
+        "stayed",
+        "stay",
+        "clean",
+        "comfortable",
+        "spacious",
+        "cozy",
+        "hotel service",
+        "room service"
+      ],
+      "examples": [
+        {
+          "comment": "Clean and comfortable accommodations with spacious rooms.",
+          "excerpt": "Clean and comfortable accommodations with spacious rooms",
+          "reasoning": "Hotel room quality and comfort",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The guest rooms were well-appointed and very comfortable.",
+          "excerpt": "The guest rooms were well-appointed and very comfortable",
+          "reasoning": "Hotel room quality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Hotel rooms were small and the beds were uncomfortable.",
+          "excerpt": "Hotel rooms were small and the beds were uncomfortable",
+          "reasoning": "Hotel room quality and comfort",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "I was very satisfied with the lodging experience and room cleanliness.",
+          "excerpt": "I was very satisfied with the lodging experience and room cleanliness",
+          "reasoning": "Hotel accommodations and room quality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The hotel offered excellent room service and amenities.",
+          "excerpt": "The hotel offered excellent room service and amenities",
+          "reasoning": "Hotel services and amenities",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The hotel staff were friendly and helpful.",
+          "reason": "Staff evaluation → People cluster / Staff"
+        },
+        {
+          "comment": "The hotel restaurant served excellent food.",
+          "reason": "Food quality → Food/Beverages"
+        },
+        {
+          "comment": "The hotel was in a great location with nearby attractions.",
+          "reason": "Location/city appeal → Location (City)"
+        },
+        {
+          "comment": "The conference venue was near the hotel.",
+          "reason": "Venue location → Conference Venue or Location (City), not Hotel"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Hotel (Lodging) vs Conference Venue",
+          "description": "Hotel = where you slept/accommodations. Venue = conference building.",
+          "example_positive": "\"Hotel room was comfortable\" → Hotel",
+          "example_negative": "\"Conference building was spacious\" → Conference Venue"
+        },
+        {
+          "rule_id": 2,
+          "title": "Hotel vs Hotel Staff",
+          "description": "Hotel = room/accommodation quality. Staff = individual hotel workers.",
+          "example_positive": "\"Room was clean and comfortable\" → Hotel",
+          "example_negative": "\"Hotel staff were friendly\" → Staff (People cluster)"
+        },
+        {
+          "rule_id": 3,
+          "title": "Hotel Room vs Hotel Dining",
+          "description": "Hotel = accommodations. Dining = food quality (even if in hotel restaurant).",
+          "example_positive": "\"Guest room was excellent\" → Hotel",
+          "example_negative": "\"Hotel restaurant food was delicious\" → Food/Beverages"
+        }
+      ]
+    },
+    {
+      "name": "Food/Beverages",
+      "definition": "Meals, catering, refreshments, dining quality, and beverage services at the conference.",
+      "order": 3,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Meal Quality",
+        "Catering Service",
+        "Food Variety",
+        "Dietary Options",
+        "Beverage Service"
+      ],
+      "includes": [
+        "Food quality",
+        "Meals",
+        "Catering",
+        "Refreshments",
+        "Beverages",
+        "Snacks",
+        "Coffee/tea",
+        "Lunch",
+        "Breakfast",
+        "Dinner",
+        "Food variety",
+        "Dietary options",
+        "Vegetarian/vegan options",
+        "Allergy accommodations"
+      ],
+      "excludes": [
+        "Restaurant quality (city dining) → Location (City)",
+        "Hotel restaurant → Hotel or Food/Beverages (if focus is on food)",
+        "Venue/facility where food served → Conference Venue",
+        "Catering staff → People cluster"
+      ],
+      "keywords": [
+        "food",
+        "beverage",
+        "catering",
+        "meal",
+        "lunch",
+        "breakfast",
+        "dinner",
+        "coffee",
+        "refreshment",
+        "snack",
+        "delicious",
+        "tasty",
+        "options",
+        "variety",
+        "dietary",
+        "vegetarian",
+        "vegan",
+        "allergy"
+      ],
+      "examples": [
+        {
+          "comment": "The catering was excellent with plenty of variety.",
+          "excerpt": "The catering was excellent with plenty of variety",
+          "reasoning": "Food quality and variety",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "There were great food options and they accommodated dietary needs.",
+          "excerpt": "There were great food options and they accommodated dietary needs",
+          "reasoning": "Food variety and dietary accommodation",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Food options were limited and the quality was poor.",
+          "excerpt": "Food options were limited and the quality was poor",
+          "reasoning": "Food variety and quality",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Meals were delicious and well-presented.",
+          "excerpt": "Meals were delicious and well-presented",
+          "reasoning": "Food quality and presentation",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Refreshments during breaks were always available and tasty.",
+          "excerpt": "Refreshments during breaks were always available and tasty",
+          "reasoning": "Beverage service and quality",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The restaurant in the area had great food.",
+          "reason": "Restaurant/city dining → Location (City)"
+        },
+        {
+          "comment": "The catering staff were very efficient.",
+          "reason": "Staff performance → People cluster / Staff"
+        },
+        {
+          "comment": "The venue's dining area was well-designed.",
+          "reason": "Facility design → Conference Venue"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Conference Food vs City Restaurants",
+          "description": "Conference = meals provided at event. City = restaurants attendees visit in free time.",
+          "example_positive": "\"Conference catering was excellent\" → Food/Beverages",
+          "example_negative": "\"Great restaurants in the city\" → Location (City)"
+        },
+        {
+          "rule_id": 2,
+          "title": "Food Quality vs Catering Staff",
+          "description": "Food = meal quality and variety. Staff = individuals' service performance.",
+          "example_positive": "\"Meals were delicious\" → Food/Beverages",
+          "example_negative": "\"Catering staff were efficient\" → Staff (People cluster)"
+        },
+        {
+          "rule_id": 3,
+          "title": "Meal Variety vs Dietary Accommodation",
+          "description": "Both are aspects of Food/Beverages. If about accommodating special needs = dietary. If about selection = variety.",
+          "example_positive": "\"Great options for vegetarians\" → Food/Beverages",
+          "example_negative": "\"Many food choices available\" → Food/Beverages (same topic)"
+        }
+      ]
+    },
+    {
+      "name": "Location (City)",
+      "definition": "The city/geographic location as a destination—appeal, attractions, culture, walkability, vibrancy—NOT the conference facility.",
+      "order": 4,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "City Appeal & Vibe",
+        "Attractions & Activities",
+        "Culture & History",
+        "Walkability & Accessibility",
+        "Dining & Amenities"
+      ],
+      "includes": [
+        "City as destination",
+        "Location appeal",
+        "City vibe/culture",
+        "Attractions",
+        "Things to do",
+        "Restaurants/dining",
+        "Nightlife",
+        "Culture",
+        "History",
+        "Architecture",
+        "Walkability",
+        "Public transit",
+        "Neighborhoods"
+      ],
+      "excludes": [
+        "Conference building/facility → Conference Venue",
+        "Hotel accommodations → Hotel",
+        "Conference catering → Food/Beverages",
+        "City restaurants specifically for meals → Food/Beverages (if consumed at conference)",
+        "Transportation to city → Location (City), but venue location = Venue"
+      ],
+      "keywords": [
+        "city",
+        "location",
+        "destination",
+        "attractions",
+        "things to do",
+        "culture",
+        "vibe",
+        "vibrant",
+        "historic",
+        "walkable",
+        "architecture",
+        "restaurants",
+        "nightlife",
+        "character",
+        "downtown",
+        "neighborhoods",
+        "charming"
+      ],
+      "examples": [
+        {
+          "comment": "The city was vibrant and full of things to do outside conference hours.",
+          "excerpt": "The city was vibrant and full of things to do outside conference hours",
+          "reasoning": "City appeal and attractions",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "I loved exploring the city—the architecture and culture were amazing.",
+          "excerpt": "I loved exploring the city—the architecture and culture were amazing",
+          "reasoning": "City culture and appeal",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The location was walkable with excellent public transit.",
+          "excerpt": "The location was walkable with excellent public transit",
+          "reasoning": "City walkability and accessibility",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "There was limited to do in the city and it felt somewhat isolating.",
+          "excerpt": "There was limited to do in the city and it felt somewhat isolating",
+          "reasoning": "Limited city attractions",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "The city had great restaurants and a vibrant nightlife scene.",
+          "excerpt": "The city had great restaurants and a vibrant nightlife scene",
+          "reasoning": "City dining and entertainment amenities",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The conference building had a great location.",
+          "reason": "Venue location/accessibility → Conference Venue (if about building access)"
+        },
+        {
+          "comment": "The hotel was near the airport.",
+          "reason": "Hotel location/access → Hotel or Location (City), depending on emphasis"
+        },
+        {
+          "comment": "Conference meals included local cuisine from the area.",
+          "reason": "Food at conference → Food/Beverages (not about city dining)"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Location (City) vs Conference Venue",
+          "description": "City = destination appeal, attractions, culture. Venue = conference building facility.",
+          "example_positive": "\"The city had vibrant culture\" → Location (City)",
+          "example_negative": "\"The venue building was spacious\" → Conference Venue"
+        },
+        {
+          "rule_id": 2,
+          "title": "City Attractions vs Conference Catering",
+          "description": "City dining = restaurants attendees visit. Conference meals = catering at event.",
+          "example_positive": "\"Great restaurants throughout the city\" → Location (City)",
+          "example_negative": "\"Conference meals were delicious\" → Food/Beverages"
+        },
+        {
+          "rule_id": 3,
+          "title": "Location Ambiguity: Primary Emphasis",
+          "description": "When both venue facility and city mentioned, use primary emphasis to classify.",
+          "example_positive": "\"Beautiful city with great culture\" → Location (City)",
+          "example_negative": "\"Spacious venue in a nice city\" → Conference Venue (if facility is primary focus)"
+        },
+        {
+          "rule_id": 4,
+          "title": "City as Destination vs Venue as Location",
+          "description": "City = appeal as destination choice. Venue location = accessibility/proximity issues.",
+          "example_positive": "\"The location made it attractive for international attendees\" → Location (City)",
+          "example_negative": "\"The venue was hard to reach by public transit\" → Conference Venue"
+        }
+      ]
+    }
+  ]
+}
