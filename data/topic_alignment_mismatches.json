@@ -1,0 +1,90 @@
+{
+  "alignment_summary": {
+    "v2_total": 38,
+    "golden_total": 34,
+    "matching": 32,
+    "alignment_percentage": 84.2
+  },
+  "v2_topics_missing_from_golden": {
+    "count": 6,
+    "topics": [
+      {
+        "topic": "Collaborative Learning",
+        "v2_cluster": "Learning & Content",
+        "description": "How knowledge was shared and how engaging the learning experience was",
+        "note": "Parked for refinement - may be consolidated with Knowledge Sharing or Learning Methods"
+      },
+      {
+        "topic": "Community Social Interactions",
+        "v2_cluster": "Community & Social",
+        "description": "Relates to social dynamics and interactions within the conference community",
+        "note": "Golden dataset uses 'Social Events' instead - clear mapping candidate"
+      },
+      {
+        "topic": "Content",
+        "v2_cluster": "Learning & Content",
+        "description": "Remarks on content, information, resources, and materials in general",
+        "note": "Golden may consolidate this with Topics/Subjects or Resources/Materials"
+      },
+      {
+        "topic": "Learning Methods",
+        "v2_cluster": "Learning & Content",
+        "description": "Relates to the learning methods used during the conference",
+        "note": "Parked for refinement - may be part of Knowledge Sharing in golden"
+      },
+      {
+        "topic": "Personal Impact & Outcomes",
+        "v2_cluster": "Personal Impact",
+        "description": "Captures the effects an experience had on attendees' thinking, emotions, and takeaways",
+        "note": "Golden dataset uses 'Gained Knowledge/Expertise' instead - clear mapping candidate"
+      },
+      {
+        "topic": "Topics/Subjects",
+        "v2_cluster": "Learning & Content",
+        "description": "Comments focused on an explicitly mentioned topic or subject",
+        "note": "Golden may consolidate this with Content or Resources/Materials"
+      }
+    ]
+  },
+  "golden_topics_missing_from_v2": {
+    "count": 2,
+    "topics": [
+      {
+        "topic": "Gained Knowledge/Expertise",
+        "inferred_v2_mapping": "Personal Impact & Outcomes",
+        "description": "A learning outcome - what the attendee took away",
+        "note": "This was parked as an edge case in v2 but appears in golden. Maps directly to Personal Impact & Outcomes cluster"
+      },
+      {
+        "topic": "Social Events",
+        "inferred_v2_mapping": "Community Social Interactions",
+        "description": "Social/community activities at the conference",
+        "note": "This was parked as an edge case in v2 but appears in golden. Maps directly to Community & Social cluster"
+      }
+    ]
+  },
+  "suggested_mappings_for_remapping": {
+    "Social Events": {
+      "maps_to": "Community Social Interactions",
+      "confidence": "high",
+      "reason": "Semantic equivalence - golden uses old naming convention"
+    },
+    "Gained Knowledge/Expertise": {
+      "maps_to": "Personal Impact & Outcomes",
+      "confidence": "high",
+      "reason": "Semantic equivalence - both represent learning outcomes"
+    }
+  },
+  "topics_needing_decision": [
+    {
+      "group": "Learning Content Refinement",
+      "topics": ["Content", "Topics/Subjects"],
+      "question": "Should these be kept separate or consolidated in golden?"
+    },
+    {
+      "group": "Learning Process Refinement",
+      "topics": ["Collaborative Learning", "Learning Methods"],
+      "question": "Are these distinct enough from Knowledge Sharing to warrant separate labels in golden?"
+    }
+  ]
+}

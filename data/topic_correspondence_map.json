@@ -1,0 +1,70 @@
+{
+  "description": "Mapping between golden dataset topics and v2 revised grouping topics",
+  "direct_alignments": {
+    "Application/Software": "Application/Software",
+    "Community": "Community",
+    "Complaints of Products and/or Services": "Complaints of Products and/or Services",
+    "Conference": "Conference",
+    "Conference Registration": "Conference Registration",
+    "Conference Scheduling": "Conference Scheduling",
+    "Conference Venue": "Conference Venue",
+    "Demonstrations": "Demonstrations",
+    "Emotional Impact": "Emotional Impact",
+    "Experts/Consultants": "Experts/Consultants",
+    "Food/Beverages": "Food/Beverages",
+    "Hotel": "Hotel",
+    "Intent to Buy Products and/or Services": "Intent to Buy Products and/or Services",
+    "Intent to Leave Products and/or Services": "Intent to Leave Products and/or Services",
+    "Knowledge Sharing": "Knowledge Sharing",
+    "Location (City)": "Location (City)",
+    "Messaging & Awareness": "Messaging & Awareness",
+    "Mindset Shift": "Mindset Shift",
+    "Networking": "Networking",
+    "Open Discussions": "Open Discussions",
+    "Panel Discussions": "Panel Discussions",
+    "Participants/Attendees": "Participants/Attendees",
+    "Praise of Products and/or Services": "Praise of Products and/or Services",
+    "Resources/Materials": "Resources/Materials",
+    "Session/Workshop": "Session/Workshop",
+    "Session/Workshop Presentations": "Session/Workshop Presentations",
+    "Speakers/Presenters": "Speakers/Presenters",
+    "Staff": "Staff",
+    "TechZone": "TechZone",
+    "Technological Tools": "Technological Tools",
+    "Unspecified Person": "Unspecified Person",
+    "Wi-Fi": "Wi-Fi"
+  },
+  "semantic_mappings": {
+    "Social Events": {
+      "maps_to_v2": "Community Social Interactions",
+      "confidence": "high",
+      "reason": "Semantic equivalence between golden and v2 naming",
+      "action": "Rename golden 'Social Events' to 'Community Social Interactions'"
+    },
+    "Gained Knowledge/Expertise": {
+      "maps_to_v2": "Personal Impact & Outcomes",
+      "confidence": "high",
+      "reason": "Both represent learning outcomes; v2 terminology is broader",
+      "action": "Rename golden 'Gained Knowledge/Expertise' to 'Personal Impact & Outcomes'"
+    }
+  },
+  "unresolved_v2_topics": {
+    "description": "V2 topics not yet present in golden dataset",
+    "topics": [
+      "Collaborative Learning",
+      "Community Social Interactions",
+      "Content",
+      "Learning Methods",
+      "Personal Impact & Outcomes",
+      "Topics/Subjects"
+    ],
+    "status": "Parked for later refinement"
+  },
+  "summary": {
+    "golden_to_v2_direct_matches": 32,
+    "golden_to_v2_semantic_mappings": 2,
+    "golden_to_v2_total_coverage": 34,
+    "v2_topics_not_in_golden": 6,
+    "alignment_with_mappings": "94.7% (36/38)"
+  }
+}

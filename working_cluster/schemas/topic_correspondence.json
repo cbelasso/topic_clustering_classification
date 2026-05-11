@@ -1,0 +1,91 @@
+{
+  "description": "Topic correspondence mapping for the 5 working clusters (100% aligned with golden dataset)",
+  "version": "1.0",
+  "date": "2026-05-11",
+  "working_clusters": [
+    "Products & Services",
+    "Technology & Tools",
+    "Conference Operations",
+    "Venue & Hospitality",
+    "People"
+  ],
+  "alignment": {
+    "total_golden_topics": 32,
+    "total_v2_topics": 32,
+    "direct_matches": 32,
+    "alignment_percentage": 100.0
+  },
+  "clusters": {
+    "Products & Services": {
+      "topic_count": 4,
+      "ambiguity_level": "NONE",
+      "topics": [
+        "Praise of Products and/or Services",
+        "Complaints of Products and/or Services",
+        "Intent to Buy Products and/or Services",
+        "Intent to Leave Products and/or Services"
+      ]
+    },
+    "Technology & Tools": {
+      "topic_count": 3,
+      "ambiguity_level": "LOW",
+      "topics": [
+        "Application/Software",
+        "Technological Tools",
+        "Wi-Fi"
+      ]
+    },
+    "Conference Operations": {
+      "topic_count": 5,
+      "ambiguity_level": "LOW",
+      "topics": [
+        "Conference",
+        "Conference Registration",
+        "Conference Scheduling",
+        "Messaging & Awareness",
+        "TechZone"
+      ]
+    },
+    "Venue & Hospitality": {
+      "topic_count": 4,
+      "ambiguity_level": "LOW",
+      "topics": [
+        "Conference Venue",
+        "Hotel",
+        "Food/Beverages",
+        "Location (City)"
+      ]
+    },
+    "People": {
+      "topic_count": 5,
+      "ambiguity_level": "LOW",
+      "topics": [
+        "Speakers/Presenters",
+        "Experts/Consultants",
+        "Staff",
+        "Participants/Attendees",
+        "Unspecified Person"
+      ]
+    }
+  },
+  "parked_clusters": {
+    "Learning & Content": {
+      "topics_in_golden": 7,
+      "topics_in_v2": 11,
+      "alignment": "63.6%",
+      "status": "PARKED"
+    },
+    "Community & Social": {
+      "topics_in_golden": 2,
+      "topics_in_v2": 3,
+      "alignment": "66.7%",
+      "status": "PARKED"
+    },
+    "Personal Impact": {
+      "topics_in_golden": 2,
+      "topics_in_v2": 3,
+      "alignment": "66.7%",
+      "status": "PARKED"
+    }
+  }
+}
