@@ -1,0 +1,489 @@
+{
+  "cluster": {
+    "name": "Technology & Tools",
+    "definition": "Technical infrastructure used at the conference — evaluated for functionality and reliability.",
+    "boundary": "Evaluates conference technology on performance, accessibility, and reliability. Does NOT include commercial products (Blue, MTM).",
+    "evaluation_axis": "Technical functionality, reliability, accessibility, user experience with conference technology",
+    "topics_count": 3,
+    "ambiguities": 1,
+    "key_technology": [
+      "Conference app",
+      "Event app",
+      "Explorance World app",
+      "WiFi",
+      "Wi-Fi",
+      "A/V equipment",
+      "Streaming equipment",
+      "Projectors",
+      "Microphones",
+      "Recording equipment"
+    ],
+    "subcategories": [
+      "Digital Tools & Software",
+      "Physical Equipment & Hardware",
+      "Network & Connectivity"
+    ],
+    "related_disambiguation": {
+      "vs_products_services": "Conference event app (infrastructure) belongs here; commercial products like Blue/MTM belong in Products & Services",
+      "vs_conference_operations": "Technology evaluates FUNCTIONALITY/RELIABILITY of equipment; Conference Operations evaluates EVENT MANAGEMENT and ORGANIZATION",
+      "vs_venue_hospitality": "Technology is about equipment/infrastructure; Venue is about physical space comfort and facilities"
+    }
+  },
+  "topics": [
+    {
+      "name": "Application/Software",
+      "definition": "Conference mobile apps, event platforms, digital tools for attendees. Conference-specific event software, NOT commercial products.",
+      "order": 1,
+      "sentiment_tendency": "variable (can be positive or negative based on functionality)",
+      "sub_elements": [
+        "App usability and ease of use",
+        "Feature functionality and completeness",
+        "Reliability and stability",
+        "Performance and speed",
+        "Navigation and interface quality"
+      ],
+      "includes": [
+        "Conference app feedback (mobile or web)",
+        "Event platform feedback (for event scheduling, networking)",
+        "Digital agenda/schedule app feedback",
+        "Event registration or check-in apps",
+        "Conference-provided virtual platform feedback (for hybrid events)",
+        "Explorance World app feedback (event-specific)",
+        "App accessibility and compatibility issues"
+      ],
+      "excludes": [
+        "Commercial products like Blue, MTM, Bluepulse (belongs in Products & Services)",
+        "General IT/infrastructure issues not specific to app",
+        "Hotel WiFi or internet connectivity (belongs in Wi-Fi)",
+        "A/V equipment issues (belongs in Technological Tools)"
+      ],
+      "keywords": [
+        "app",
+        "application",
+        "software",
+        "platform",
+        "mobile app",
+        "schedule app",
+        "agenda app",
+        "easy to use",
+        "user-friendly",
+        "navigation",
+        "feature",
+        "crashed",
+        "glitch",
+        "slow",
+        "interface"
+      ],
+      "examples": [
+        {
+          "comment": "The conference app is easy to use and has all the information I need for the event.",
+          "excerpt": "The conference app is easy to use and has all the information I need",
+          "reasoning": "Praising app usability (easy to use) and functionality (has all information)",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "I find the Explorance World App helpful during the event. For planning purposes and getting a sense of the agenda, it was very useful.",
+          "excerpt": "I find the Explorance World App helpful during the event",
+          "reasoning": "Praising event app functionality and usefulness for agenda planning",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The registration app was convenient for check-in, but the schedule feature was confusing to navigate.",
+          "excerpt": "The registration app was convenient for check-in",
+          "reasoning": "Praising app feature (check-in convenience)",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The conference app kept crashing when I tried to view the schedule.",
+          "excerpt": "The conference app kept crashing",
+          "reasoning": "Complaining about app reliability and stability issue",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "The event platform was slow and difficult to navigate during the virtual sessions.",
+          "excerpt": "The event platform was slow and difficult to navigate",
+          "reasoning": "Complaining about app performance (slow) and usability (hard to navigate)",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Limited features in the app for finding other attendees and networking.",
+          "excerpt": "Limited features in the app for finding other attendees",
+          "reasoning": "Complaining about missing features (networking capability)",
+          "sentiment": "negative"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "Blue software has powerful features for data analysis.",
+          "reasoning": "This is about a commercial product (Blue), not the conference app. Belongs in Products & Services.",
+          "correct_classification": "NOT this topic"
+        },
+        {
+          "comment": "The WiFi password in the conference app was easy to find.",
+          "reasoning": "While it mentions the app, this is specifically about WiFi access information. Could be Wi-Fi topic if focus is on WiFi itself.",
+          "correct_classification": "Could be Application/Software (app feature) or Wi-Fi (access) depending on emphasis"
+        },
+        {
+          "comment": "The projector in the presentation room wasn't working properly.",
+          "reasoning": "This is about physical A/V equipment, not software. Belongs in Technological Tools.",
+          "correct_classification": "NOT this topic (belongs in Technological Tools)"
+        },
+        {
+          "comment": "The conference website had outdated information about the schedule.",
+          "reasoning": "Website information accuracy is more of a Conference Operations/Messaging issue than a technology issue.",
+          "correct_classification": "Could be Messaging & Awareness (Conference Operations) if about information accuracy"
+        },
+        {
+          "comment": "The venue WiFi wasn't available in the main conference room.",
+          "reasoning": "This is specifically about WiFi connectivity, not the conference app.",
+          "correct_classification": "NOT this topic (belongs in Wi-Fi)"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Conference App vs Commercial Products",
+          "description": "Conference event apps belong here. Commercial products (Blue, MTM, Bluepulse) belong in Products & Services.",
+          "example_app": "\"The conference app is easy to use\" → Application/Software",
+          "example_product": "\"Blue software has powerful features\" → Products & Services"
+        },
+        {
+          "rule_id": 2,
+          "title": "App Features vs Performance",
+          "description": "Both are feedback about the app. Features are what it can do; Performance is how well it works.",
+          "example_features": "\"App has limited networking features\" → Application/Software (missing feature)",
+          "example_performance": "\"App was slow and crashed\" → Application/Software (performance/reliability)"
+        },
+        {
+          "rule_id": 3,
+          "title": "App Functionality vs Information Accuracy",
+          "description": "App technical functionality belongs here. Information accuracy/completeness is an operational/messaging issue.",
+          "example_technical": "\"App kept crashing\" → Application/Software (technical issue)",
+          "example_information": "\"Schedule information in the app was outdated\" → Could be Messaging & Awareness (ops issue)"
+        },
+        {
+          "rule_id": 4,
+          "title": "App Usability vs Equipment Issues",
+          "description": "Problems using the app belong here. Problems with physical devices belong in Technological Tools.",
+          "example_app": "\"App interface was confusing\" → Application/Software (usability)",
+          "example_equipment": "\"Projector wasn't working\" → Technological Tools (equipment)"
+        },
+        {
+          "rule_id": 5,
+          "title": "WiFi Access vs Conference App",
+          "description": "WiFi connectivity/access is its own topic. If mentioning app as a means to get WiFi info, consider context.",
+          "example_wifi": "\"WiFi was unreliable\" → Wi-Fi (connectivity)",
+          "example_app": "\"App helped me find WiFi password\" → Application/Software (app feature)"
+        }
+      ]
+    },
+    {
+      "name": "Technological Tools",
+      "definition": "Physical technological equipment and hardware used to support conference sessions and connectivity. A/V equipment, presentation tools, physical devices.",
+      "order": 2,
+      "sentiment_tendency": "variable (can be positive or negative based on reliability)",
+      "sub_elements": [
+        "A/V equipment (projectors, screens, microphones)",
+        "Presentation tools (clickers, pointers, recording equipment)",
+        "Physical IT equipment",
+        "Streaming/broadcast equipment",
+        "Audio quality and clarity"
+      ],
+      "includes": [
+        "Projector quality and functionality",
+        "Microphone performance and audio quality",
+        "Presentation equipment (clickers, pointers, presentation remotes)",
+        "A/V setup and connectivity",
+        "Recording equipment and livestreaming setup",
+        "Screen quality and visibility",
+        "Audio/speaker quality and clarity",
+        "Equipment reliability and stability"
+      ],
+      "excludes": [
+        "Software/app issues (belongs in Application/Software)",
+        "WiFi/internet connectivity (belongs in Wi-Fi)",
+        "Room facilities or comfort (belongs in Venue & Hospitality)",
+        "Conference app or digital platforms (belongs in Application/Software)",
+        "Commercial products (belongs in Products & Services)"
+      ],
+      "keywords": [
+        "projector",
+        "microphone",
+        "A/V",
+        "audio",
+        "equipment",
+        "screen",
+        "display",
+        "recording",
+        "streaming",
+        "presentation",
+        "clicker",
+        "pointer",
+        "sound",
+        "speaker",
+        "camera"
+      ],
+      "examples": [
+        {
+          "comment": "The A/V equipment in the presentation rooms was excellent, with clear audio and bright projectors.",
+          "excerpt": "The A/V equipment was excellent, with clear audio and bright projectors",
+          "reasoning": "Praising physical A/V equipment quality (audio clarity, projector brightness)",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Presentation clickers worked great and allowed easy navigation through slides.",
+          "excerpt": "Presentation clickers worked great",
+          "reasoning": "Praising presentation equipment functionality and reliability",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The streaming equipment setup allowed excellent live broadcast of sessions for virtual attendees.",
+          "excerpt": "The streaming equipment setup was excellent",
+          "reasoning": "Praising streaming/broadcast equipment quality and functionality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The projector in that room was unreliable and frequently went out during presentations.",
+          "excerpt": "The projector was unreliable and frequently went out",
+          "reasoning": "Complaining about equipment reliability and stability",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Microphones in some breakout sessions had poor audio quality, making it hard to hear speakers.",
+          "excerpt": "Microphones had poor audio quality",
+          "reasoning": "Complaining about audio equipment quality and functionality",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Recording equipment malfunctioned during the keynote, so the session wasn't captured.",
+          "excerpt": "Recording equipment malfunctioned",
+          "reasoning": "Complaining about recording equipment reliability",
+          "sentiment": "negative"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The conference app interface was confusing.",
+          "reasoning": "This is about software/app, not physical equipment. Belongs in Application/Software.",
+          "correct_classification": "NOT this topic"
+        },
+        {
+          "comment": "WiFi was slow during the keynote.",
+          "reasoning": "This is about network connectivity, not physical A/V equipment. Belongs in Wi-Fi.",
+          "correct_classification": "NOT this topic"
+        },
+        {
+          "comment": "The room temperature during sessions was uncomfortable.",
+          "reasoning": "Room comfort is a facility/venue issue, not technology equipment.",
+          "correct_classification": "NOT this topic (belongs in Venue & Hospitality)"
+        },
+        {
+          "comment": "Blue software was slow during the demo.",
+          "reasoning": "This is about a commercial product, not conference equipment.",
+          "correct_classification": "NOT this topic (belongs in Products & Services)"
+        },
+        {
+          "comment": "The speaker was hard to hear because of poor acoustics.",
+          "reasoning": "Room acoustics are a venue/facility issue, not equipment issue (unless it's about microphone/speaker quality).",
+          "correct_classification": "Could be Venue & Hospitality (if about room design) or Technological Tools (if about equipment quality)"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Physical Equipment vs Software/App",
+          "description": "Feedback about physical hardware belongs here. Feedback about apps/software belongs in Application/Software.",
+          "example_equipment": "\"Projector was unreliable\" → Technological Tools",
+          "example_software": "\"Conference app kept crashing\" → Application/Software"
+        },
+        {
+          "rule_id": 2,
+          "title": "Equipment Quality vs Room Facilities",
+          "description": "Equipment issues belong here. Room comfort/layout issues belong in Venue & Hospitality.",
+          "example_equipment": "\"Microphone had poor audio quality\" → Technological Tools",
+          "example_venue": "\"Room was too cold\" → Venue & Hospitality"
+        },
+        {
+          "rule_id": 3,
+          "title": "WiFi Equipment vs WiFi Connectivity",
+          "description": "Physical WiFi equipment (access points, routers) can belong here. WiFi service/connectivity belongs in Wi-Fi.",
+          "example_equipment": "\"WiFi access points weren't positioned well\" → Could be Technological Tools",
+          "example_connectivity": "\"WiFi signal was weak\" → Wi-Fi"
+        },
+        {
+          "rule_id": 4,
+          "title": "Audio Equipment vs Acoustics",
+          "description": "Microphone/speaker equipment quality belongs here. Room acoustic design belongs in Venue.",
+          "example_equipment": "\"Microphone quality was poor\" → Technological Tools",
+          "example_venue": "\"Room had poor acoustics\" → Venue & Hospitality"
+        },
+        {
+          "rule_id": 5,
+          "title": "Commercial Products vs Conference Equipment",
+          "description": "Commercial products like Blue/MTM belong in Products & Services. Conference equipment for sessions belongs here.",
+          "example_equipment": "\"Presentation clickers were reliable\" → Technological Tools",
+          "example_product": "\"Blue software features are powerful\" → Products & Services"
+        }
+      ]
+    },
+    {
+      "name": "Wi-Fi",
+      "definition": "Internet connectivity and WiFi access at the conference. Network service quality, availability, and reliability.",
+      "order": 3,
+      "sentiment_tendency": "variable (can be positive or negative based on connectivity)",
+      "sub_elements": [
+        "WiFi availability and coverage",
+        "Connection speed and performance",
+        "Reliability and stability",
+        "Password accessibility and clarity",
+        "Connection assistance and troubleshooting"
+      ],
+      "includes": [
+        "WiFi connectivity and signal strength",
+        "Internet speed and performance",
+        "WiFi availability across venue",
+        "WiFi password clarity or accessibility",
+        "Connection reliability and stability",
+        "WiFi service quality and uptime",
+        "Network congestion during peak times",
+        "WiFi assistance and technical support"
+      ],
+      "excludes": [
+        "WiFi equipment/routers as physical devices (belongs in Technological Tools)",
+        "Conference app that provides WiFi info (belongs in Application/Software)",
+        "General internet infrastructure outside venue (belongs in IT/external)",
+        "WiFi-enabled devices like laptops (belongs in Technological Tools if about equipment)"
+      ],
+      "keywords": [
+        "WiFi",
+        "Wi-Fi",
+        "wireless",
+        "internet",
+        "connection",
+        "network",
+        "connectivity",
+        "signal",
+        "password",
+        "access",
+        "bandwidth",
+        "speed",
+        "slow",
+        "disconnect",
+        "weak"
+      ],
+      "examples": [
+        {
+          "comment": "WiFi was strong and reliable throughout the venue, supporting all attendees without issues.",
+          "excerpt": "WiFi was strong and reliable throughout the venue",
+          "reasoning": "Praising WiFi signal strength and reliability",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The WiFi password was clearly posted and easy to access, making it quick to get online.",
+          "excerpt": "The WiFi password was clearly posted and easy to access",
+          "reasoning": "Praising WiFi access clarity and accessibility",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Excellent WiFi speed allowed us to stream sessions and access materials seamlessly.",
+          "excerpt": "Excellent WiFi speed allowed seamless streaming",
+          "reasoning": "Praising WiFi performance and speed",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "WiFi was spotty and kept disconnecting throughout the conference.",
+          "excerpt": "WiFi was spotty and kept disconnecting",
+          "reasoning": "Complaining about WiFi reliability and stability",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "The WiFi signal was weak in the breakout rooms and many attendees couldn't connect.",
+          "excerpt": "The WiFi signal was weak in the breakout rooms",
+          "reasoning": "Complaining about WiFi coverage and signal strength",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "WiFi password visibility and accessibility were poor; it took attendees a long time to find it.",
+          "excerpt": "WiFi password visibility was poor",
+          "reasoning": "Complaining about WiFi information accessibility",
+          "sentiment": "negative"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The WiFi router wasn't positioned well in the venue.",
+          "reasoning": "This is about the physical equipment placement. Could be Technological Tools (equipment) or Venue (facility layout).",
+          "correct_classification": "Could be Technological Tools or Venue & Hospitality"
+        },
+        {
+          "comment": "I couldn't find the WiFi password on the conference app.",
+          "reasoning": "This is about the app's functionality, not WiFi itself. Belongs in Application/Software.",
+          "correct_classification": "NOT this topic (belongs in Application/Software)"
+        },
+        {
+          "comment": "The WiFi supported Blue software performance really well.",
+          "reasoning": "While mentioning WiFi, this is more about how the product (Blue) benefited, not about WiFi service itself.",
+          "correct_classification": "Could be Wi-Fi (supported connectivity) or Products & Services (product performance)"
+        },
+        {
+          "comment": "Room layout made WiFi reach limited in certain areas.",
+          "reasoning": "This is about the room/venue design, not WiFi service.",
+          "correct_classification": "NOT this topic (belongs in Venue & Hospitality)"
+        },
+        {
+          "comment": "Attendees had difficulty downloading materials due to network issues.",
+          "reasoning": "Could be WiFi issue (connectivity/speed) or could be broader IT infrastructure issue.",
+          "correct_classification": "Could be Wi-Fi if specifically about WiFi service"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "WiFi Connectivity vs WiFi Equipment",
+          "description": "WiFi service quality/connectivity belongs here. Physical WiFi equipment (routers, access points) belongs in Technological Tools.",
+          "example_connectivity": "\"WiFi signal was weak\" → Wi-Fi",
+          "example_equipment": "\"WiFi access points need better positioning\" → Technological Tools"
+        },
+        {
+          "rule_id": 2,
+          "title": "WiFi Service vs Internet Infrastructure",
+          "description": "WiFi service at the conference belongs here. General internet infrastructure issues belong elsewhere.",
+          "example_conference": "\"Conference WiFi was unreliable\" → Wi-Fi",
+          "example_general": "\"Internet was down for hours\" → Broader IT issue"
+        },
+        {
+          "rule_id": 3,
+          "title": "WiFi Password Clarity vs App Functionality",
+          "description": "If mentioning WiFi password clarity/accessibility, focus is WiFi. If mentioning app's ability to show password, focus is app.",
+          "example_wifi": "\"WiFi password should be more visible\" → Wi-Fi",
+          "example_app": "\"App didn't show WiFi password clearly\" → Application/Software"
+        },
+        {
+          "rule_id": 4,
+          "title": "WiFi Performance vs Product Performance",
+          "description": "WiFi speed/reliability is its own issue. Product performance in general is different.",
+          "example_wifi": "\"WiFi was slow\" → Wi-Fi",
+          "example_product": "\"Software was slow\" → Products & Services"
+        },
+        {
+          "rule_id": 5,
+          "title": "WiFi Availability vs Room Layout",
+          "description": "WiFi signal coverage/strength is WiFi. Room design limiting coverage is Venue.",
+          "example_wifi": "\"WiFi didn't reach all areas\" → Wi-Fi (coverage issue)",
+          "example_venue": "\"Venue layout made WiFi hard to reach\" → Venue & Hospitality"
+        }
+      ]
+    }
+  ],
+  "structural_notes": {
+    "organization": "3 topics organized by type: Digital (app), Physical (equipment), Network (connectivity)",
+    "sentiment_tracking": "Variable sentiment - each topic can be praised or criticized depending on functionality and reliability",
+    "span_extraction": "Extract exact excerpts. Multiple aspects of technology can be mentioned in one comment - split if different technologies.",
+    "context_matters": "Distinguish carefully between app (software), equipment (hardware), and connectivity (WiFi). Look for specific technology mentioned.",
+    "boundary_challenge": "Biggest ambiguity: Commercial product (Blue, MTM) vs Conference app. Key: Is it for the conference event or is it a commercial offering?"
+  },
+  "metadata_version": "1.0",
+  "last_updated": "2026-05-11",
+  "enhancement_notes": "Enhanced with: key_technology, subcategories, sentiment_tendency, sub_elements, critical rules (5 per topic), and comprehensive counter-examples extracted from v3 event_operations_and_technology.py reference prompt.",
+  "annotator_notes": "Technology & Tools has 1 known ambiguity: Application/Software (conference app) vs Products & Services (commercial products). The boundary rule is critical: 'Conference event app belongs here; commercial products (Blue, MTM) belong in Products & Services'. All 3 topics are well-distinguished once this boundary is clear. Sentiment is variable - technology can be praised (worked well) or criticized (didn't work)."
+}
