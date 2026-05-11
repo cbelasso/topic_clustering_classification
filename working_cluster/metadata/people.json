@@ -1,0 +1,599 @@
+{
+  "cluster": {
+    "name": "People",
+    "definition": "Evaluation of individuals at the conference—their performance, traits, roles, and contributions.",
+    "boundary": "Feedback about people themselves, their skills/traits/performance—NOT the conference as a whole or people as examples/sources of knowledge.",
+    "evaluation_axis": "How did they perform? What traits did they demonstrate?",
+    "topics_count": 5,
+    "ambiguities": [
+      {
+        "id": 1,
+        "name": "Speakers/Presenters vs Experts/Consultants",
+        "description": "Both evaluate individuals professionally. The distinction: presentation quality vs expertise/knowledge.",
+        "resolution": "Classify by PRIMARY EVALUATION CONTEXT. Speakers = presentation quality/delivery. Experts = knowledge/expertise/helpfulness."
+      }
+    ],
+    "subcategories": [
+      "Session Leadership",
+      "Expert Guidance",
+      "Event Support",
+      "Peer Engagement",
+      "Unspecified Individuals"
+    ],
+    "key_people_traits": [
+      "Presentation clarity and delivery",
+      "Technical/domain expertise",
+      "Knowledge and helpfulness",
+      "Professionalism and responsiveness",
+      "Friendliness and warmth",
+      "Engagement and enthusiasm",
+      "Problem-solving ability"
+    ],
+    "related_disambiguation": [
+      "speakers_vs_experts.md (Presentation vs expertise distinction)"
+    ]
+  },
+  "topics": [
+    {
+      "name": "Speakers/Presenters",
+      "definition": "Session leaders, presenters, facilitators—evaluated on presentation quality, clarity, delivery, engagement, and content presentation skills.",
+      "order": 1,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Presentation Delivery",
+        "Clarity & Communication",
+        "Session Engagement",
+        "Content Organization",
+        "Facilitation Skills"
+      ],
+      "includes": [
+        "Speaker quality",
+        "Presenter effectiveness",
+        "Presentation clarity",
+        "Presentation engagement",
+        "Session delivery",
+        "Facilitator quality",
+        "Keynote speaker",
+        "Workshop facilitator",
+        "Presentation skills",
+        "Delivery quality",
+        "Content presentation",
+        "Session pacing"
+      ],
+      "excludes": [
+        "Expert knowledge/expertise → Experts/Consultants",
+        "Advisory guidance → Experts/Consultants",
+        "Session content/subject matter → Session Content & Learning (v7 category)",
+        "Staff roles → Staff",
+        "Peer participants → Participants/Attendees",
+        "Individual identity unclear → Unspecified Person"
+      ],
+      "keywords": [
+        "speaker",
+        "presenter",
+        "keynote",
+        "facilitator",
+        "workshop",
+        "presentation",
+        "delivery",
+        "clear",
+        "engaging",
+        "engaging",
+        "well-delivered",
+        "explained",
+        "hard to follow",
+        "boring",
+        "dynamic",
+        "monotone",
+        "pacing"
+      ],
+      "examples": [
+        {
+          "comment": "The keynote speaker was knowledgeable and engaging.",
+          "excerpt": "The keynote speaker was knowledgeable and engaging",
+          "reasoning": "Evaluates speaker quality as presenter—engagement and delivery",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The presenter explained complex concepts very clearly.",
+          "excerpt": "The presenter explained complex concepts very clearly",
+          "reasoning": "Evaluates presentation clarity and delivery",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The workshop facilitator was excellent with great interactive activities.",
+          "excerpt": "The workshop facilitator was excellent with great interactive activities",
+          "reasoning": "Evaluates facilitation and engagement quality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "I found the session hard to follow and the presenter's delivery was monotone.",
+          "excerpt": "I found the session hard to follow and the presenter's delivery was monotone",
+          "reasoning": "Evaluates presentation clarity and delivery quality",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Great balance between strategy and operations in the session—well-presented.",
+          "excerpt": "Great balance between strategy and operations in the session—well-presented",
+          "reasoning": "Evaluates session content organization and presentation",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The consultant was extremely knowledgeable about the topic.",
+          "reason": "Evaluates expertise/knowledge → Experts/Consultants"
+        },
+        {
+          "comment": "The speaker presented fascinating content that changed my perspective.",
+          "reason": "Content/learning outcome → Session Content & Learning (if focus is knowledge gained)"
+        },
+        {
+          "comment": "The event staff helped me find the session room.",
+          "reason": "Staff in operational role → Staff (People cluster)"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Speakers/Presenters (delivery) vs Experts/Consultants (knowledge)",
+          "description": "Speakers = presentation quality/clarity/delivery. Experts = expertise/knowledge/helpfulness.",
+          "example_positive": "\"The presenter explained clearly and was engaging\" → Speakers/Presenters",
+          "example_negative": "\"The expert was very knowledgeable and helpful\" → Experts/Consultants"
+        },
+        {
+          "rule_id": 2,
+          "title": "Presentation Quality vs Learning Outcome",
+          "description": "Speaker evaluation = how they presented. Learning outcome = what you learned (content-focused).",
+          "example_positive": "\"Clear and engaging presentation\" → Speakers/Presenters",
+          "example_negative": "\"Learned valuable strategies from the session\" → Session Content & Learning"
+        },
+        {
+          "rule_id": 3,
+          "title": "Ambiguous: Both Presenter and Expert",
+          "description": "When comment praises both presentation and expertise, use PRIMARY EMPHASIS.",
+          "example_positive": "\"Speaker knew subject matter and explained clearly\" → If emphasis on clarity = Speakers; if emphasis on knowledge = Experts",
+          "example_negative": "\"Consultant presented well and was knowledgeable\" → Typically Experts (expertise primary)"
+        }
+      ]
+    },
+    {
+      "name": "Experts/Consultants",
+      "definition": "Advisors, consultants, domain experts—evaluated on knowledge, expertise, helpfulness, guidance quality, and responsiveness.",
+      "order": 2,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Technical Expertise",
+        "Knowledge Level",
+        "Advisory Quality",
+        "Helpfulness & Responsiveness",
+        "Problem-Solving Ability"
+      ],
+      "includes": [
+        "Consultant quality",
+        "Expert knowledge",
+        "Expertise level",
+        "Advisory guidance",
+        "Helpfulness",
+        "Problem-solving",
+        "Responsiveness",
+        "Knowledgeable",
+        "Technical assistance",
+        "Guidance quality"
+      ],
+      "excludes": [
+        "Presentation quality/delivery → Speakers/Presenters",
+        "Session engagement/clarity → Speakers/Presenters",
+        "Product support staff (supporting products, not providing expert guidance) → Products & Services",
+        "Event staff roles → Staff",
+        "Peer participants → Participants/Attendees",
+        "Individual identity unclear → Unspecified Person"
+      ],
+      "keywords": [
+        "expert",
+        "consultant",
+        "advisor",
+        "specialist",
+        "knowledgeable",
+        "expertise",
+        "knowledge",
+        "helpful",
+        "guidance",
+        "responsive",
+        "technical",
+        "problem-solving",
+        "deep knowledge",
+        "well-versed",
+        "experienced"
+      ],
+      "examples": [
+        {
+          "comment": "The consultant was extremely knowledgeable and provided valuable guidance.",
+          "excerpt": "The consultant was extremely knowledgeable and provided valuable guidance",
+          "reasoning": "Evaluates expertise level and advisory quality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The expert answered all our technical questions thoroughly and thoughtfully.",
+          "excerpt": "The expert answered all our technical questions thoroughly and thoughtfully",
+          "reasoning": "Evaluates knowledge, responsiveness, and problem-solving",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The specialist was very responsive to our needs and helped us solve key challenges.",
+          "excerpt": "The specialist was very responsive to our needs and helped us solve key challenges",
+          "reasoning": "Evaluates responsiveness and problem-solving ability",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The consultant didn't seem to understand our specific situation and couldn't provide helpful advice.",
+          "excerpt": "The consultant didn't seem to understand our specific situation and couldn't provide helpful advice",
+          "reasoning": "Evaluates expertise and advisory quality",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Our Customer Success Manager provided invaluable implementation guidance.",
+          "excerpt": "Our Customer Success Manager provided invaluable implementation guidance",
+          "reasoning": "Evaluates advisory/guidance quality",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The speaker was engaging and explained the content clearly.",
+          "reason": "Evaluates presentation delivery → Speakers/Presenters"
+        },
+        {
+          "comment": "The support team fixed our technical issue quickly.",
+          "reason": "Product support → Products & Services (not expert guidance)"
+        },
+        {
+          "comment": "The staff member helped me register.",
+          "reason": "Event operations support → Staff"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Experts/Consultants (knowledge) vs Speakers/Presenters (delivery)",
+          "description": "Experts = knowledge/expertise/guidance. Speakers = presentation quality/clarity.",
+          "example_positive": "\"Very knowledgeable and helpful guidance\" → Experts/Consultants",
+          "example_negative": "\"Clear and engaging presentation\" → Speakers/Presenters"
+        },
+        {
+          "rule_id": 2,
+          "title": "Expert Advisor vs Product Support",
+          "description": "Expert = providing expert guidance/advice. Product support = fixing product-related issues.",
+          "example_positive": "\"Consultant provided strategic guidance\" → Experts/Consultants",
+          "example_negative": "\"Support team fixed our software issue\" → Products & Services"
+        },
+        {
+          "rule_id": 3,
+          "title": "Ambiguous: Both Presenter and Expert",
+          "description": "When both roles present, expertise typically takes precedence as the primary evaluation.",
+          "example_positive": "\"Consultant gave great presentation and was knowledgeable\" → Experts/Consultants (knowledge primary)",
+          "example_negative": "\"Speaker was knowledgeable but poor delivery\" → Speakers/Presenters (delivery criticism primary)"
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "definition": "Event staff, volunteers, organizers, event support personnel—evaluated on helpfulness, professionalism, friendliness, and responsiveness in event operations roles.",
+      "order": 3,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Helpfulness",
+        "Professionalism",
+        "Friendliness & Warmth",
+        "Responsiveness",
+        "Organization"
+      ],
+      "includes": [
+        "Event staff",
+        "Volunteers",
+        "Organizers",
+        "Conference organizers",
+        "Event coordinator",
+        "Registration staff",
+        "Help desk",
+        "Event support team",
+        "Staff friendliness",
+        "Staff helpfulness",
+        "Professional",
+        "responsive"
+      ],
+      "excludes": [
+        "Speakers/presenters → Speakers/Presenters",
+        "Expert advisors → Experts/Consultants",
+        "Product support staff → Products & Services",
+        "Hotel staff → Hotel (Venue & Hospitality)",
+        "Session speakers → Speakers/Presenters",
+        "Peer participants → Participants/Attendees"
+      ],
+      "keywords": [
+        "staff",
+        "volunteer",
+        "organizer",
+        "coordinator",
+        "helpful",
+        "friendly",
+        "professional",
+        "responsive",
+        "support",
+        "team",
+        "registration",
+        "help desk",
+        "event staff",
+        "great job"
+      ],
+      "examples": [
+        {
+          "comment": "The conference staff were friendly and very helpful throughout the event.",
+          "excerpt": "The conference staff were friendly and very helpful throughout the event",
+          "reasoning": "Evaluates staff friendliness and helpfulness",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Great job to Becky and her organizing team—the conference was well-coordinated.",
+          "excerpt": "Great job to Becky and her organizing team—the conference was well-coordinated",
+          "reasoning": "Evaluates organizer quality and event coordination",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The volunteers were extremely responsive and made attendees feel welcome.",
+          "excerpt": "The volunteers were extremely responsive and made attendees feel welcome",
+          "reasoning": "Evaluates volunteer responsiveness and friendliness",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "It was difficult to get someone to talk to in the support staff.",
+          "excerpt": "It was difficult to get someone to talk to in the support staff",
+          "reasoning": "Evaluates staff availability and responsiveness",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "The registration desk staff were professional and efficient.",
+          "excerpt": "The registration desk staff were professional and efficient",
+          "reasoning": "Evaluates staff professionalism",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The keynote speaker was engaging.",
+          "reason": "Session leadership → Speakers/Presenters"
+        },
+        {
+          "comment": "The consultant provided great guidance.",
+          "reason": "Expert advice → Experts/Consultants"
+        },
+        {
+          "comment": "Customer support helped fix our product issue.",
+          "reason": "Product support → Products & Services"
+        },
+        {
+          "comment": "Hotel staff were helpful with room service.",
+          "reason": "Hotel staff → Hotel (Venue & Hospitality)"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Event Staff vs Speakers/Presenters",
+          "description": "Event staff = operations support roles. Speakers = session leaders.",
+          "example_positive": "\"Staff were helpful at registration\" → Staff",
+          "example_negative": "\"Speaker was engaging\" → Speakers/Presenters"
+        },
+        {
+          "rule_id": 2,
+          "title": "Event Staff vs Product Support",
+          "description": "Event staff = conference operations. Product support = product-related help.",
+          "example_positive": "\"Event organizer helped with logistics\" → Staff",
+          "example_negative": "\"Support team resolved product issue\" → Products & Services"
+        },
+        {
+          "rule_id": 3,
+          "title": "Event Organizers vs Venue/Hotel Staff",
+          "description": "Event organizers = conference operations. Venue/Hotel = facility services.",
+          "example_positive": "\"Event coordinator was responsive\" → Staff",
+          "example_negative": "\"Hotel front desk was helpful\" → Hotel (Venue & Hospitality)"
+        }
+      ]
+    },
+    {
+      "name": "Participants/Attendees",
+      "definition": "Fellow attendees, other participants—evaluated on engagement, collaboration, contribution, and peer quality.",
+      "order": 4,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Engagement Level",
+        "Collaboration & Sharing",
+        "Peer Quality",
+        "Participation Quality"
+      ],
+      "includes": [
+        "Attendees",
+        "Participants",
+        "Peers",
+        "Other attendees",
+        "Fellow participants",
+        "Audience",
+        "Community",
+        "Peer engagement",
+        "Peer collaboration",
+        "Networking participants",
+        "Collaborative spirit"
+      ],
+      "excludes": [
+        "Speakers/presenters → Speakers/Presenters",
+        "Experts/consultants → Experts/Consultants",
+        "Staff members → Staff",
+        "General community/culture (not about individuals) → Session Content & Learning or Overall Experience",
+        "Specific individuals with unclear role → Unspecified Person"
+      ],
+      "keywords": [
+        "attendees",
+        "participants",
+        "peers",
+        "audience",
+        "other participants",
+        "fellow",
+        "engagement",
+        "collaborative",
+        "shared",
+        "community",
+        "interactive",
+        "participatory",
+        "engaged"
+      ],
+      "examples": [
+        {
+          "comment": "The audience was engaged and asked great questions.",
+          "excerpt": "The audience was engaged and asked great questions",
+          "reasoning": "Evaluates peer/audience participation and engagement",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Other attendees were collaborative and open to sharing their knowledge.",
+          "excerpt": "Other attendees were collaborative and open to sharing their knowledge",
+          "reasoning": "Evaluates peer quality and collaborative spirit",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "I had great conversations with fellow participants and felt welcomed by the community.",
+          "excerpt": "I had great conversations with fellow participants and felt welcomed by the community",
+          "reasoning": "Evaluates peer engagement and community reception",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "The attendees seemed uninterested and didn't participate in discussions.",
+          "excerpt": "The attendees seemed uninterested and didn't participate in discussions",
+          "reasoning": "Evaluates participant engagement level",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Other attendees were friendly and created a supportive environment.",
+          "excerpt": "Other attendees were friendly and created a supportive environment",
+          "reasoning": "Evaluates peer friendliness and community atmosphere",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "I learned from conversations with other administrators.",
+          "reason": "Learning from peers → Session Content & Learning or Networking & Community (v7 categories)"
+        },
+        {
+          "comment": "The networking opportunities were great.",
+          "reason": "Event design/opportunity → Networking & Community (v7 category)"
+        },
+        {
+          "comment": "Sarah was fantastic.",
+          "reason": "Specific individual with unclear role → Unspecified Person"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Attendees (peers) vs Speakers/Presenters",
+          "description": "Attendees = other participants/audience. Speakers = session leaders.",
+          "example_positive": "\"Other attendees were engaged\" → Participants/Attendees",
+          "example_negative": "\"Speaker was engaging\" → Speakers/Presenters"
+        },
+        {
+          "rule_id": 2,
+          "title": "Peer Engagement vs Event Design",
+          "description": "Attendees = people and their quality. Event design = opportunities/structure.",
+          "example_positive": "\"Other participants were collaborative\" → Participants/Attendees",
+          "example_negative": "\"Great networking opportunities\" → Event design/Networking (v7 category)"
+        }
+      ]
+    },
+    {
+      "name": "Unspecified Person",
+      "definition": "Individual mentioned by name or role without enough context to classify as speaker, expert, staff, or attendee. Used for genuinely ambiguous personal mentions.",
+      "order": 5,
+      "sentiment_tendency": "positive/negative",
+      "sub_elements": [
+        "Generic Praise/Criticism",
+        "Role Ambiguous",
+        "Name Only Mentions"
+      ],
+      "includes": [
+        "Named individuals without clear role",
+        "\"Sarah was fantastic\"",
+        "\"He was very helpful\"",
+        "\"She was great\"",
+        "Generic person mentions",
+        "Role-ambiguous praise/criticism"
+      ],
+      "excludes": [
+        "Speaker/presenter context clear → Speakers/Presenters",
+        "Expert/advisor context clear → Experts/Consultants",
+        "Staff/operations context clear → Staff",
+        "Peer/attendee context clear → Participants/Attendees",
+        "No specific person mentioned → Other topics"
+      ],
+      "keywords": [
+        "was fantastic",
+        "was great",
+        "was helpful",
+        "person",
+        "individual",
+        "people",
+        "someone",
+        "specific name without context"
+      ],
+      "examples": [
+        {
+          "comment": "Sarah was fantastic.",
+          "excerpt": "Sarah was fantastic",
+          "reasoning": "Named individual but role/context not specified",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "He was very helpful but I'm not sure what his role was.",
+          "excerpt": "He was very helpful but I'm not sure what his role was",
+          "reasoning": "Helpful individual but role is explicitly unclear",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Met a woman at the conference who gave me great advice.",
+          "excerpt": "Met a woman at the conference who gave me great advice",
+          "reasoning": "Individual mentioned but role/identity not specified",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The keynote speaker Sarah was fantastic.",
+          "reason": "Speaker role is clear → Speakers/Presenters"
+        },
+        {
+          "comment": "The consultant provided excellent guidance.",
+          "reason": "Expert role is clear → Experts/Consultants"
+        },
+        {
+          "comment": "Staff members were helpful.",
+          "reason": "Staff role is clear → Staff"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Unspecified Person (truly ambiguous)",
+          "description": "Only use when role is genuinely unclear or not mentioned. If context hints at a role, classify to that role.",
+          "example_positive": "\"Sarah was fantastic\" (no context) → Unspecified Person",
+          "example_negative": "\"Sarah the speaker was fantastic\" → Speakers/Presenters"
+        },
+        {
+          "rule_id": 2,
+          "title": "Unspecified vs Generic Feedback",
+          "description": "Unspecified Person = about a specific individual. Generic feedback = about groups or general impressions.",
+          "example_positive": "\"John was helpful\" → Unspecified Person",
+          "example_negative": "\"People were helpful\" → Not a People topic"
+        }
+      ]
+    }
+  ]
+}
