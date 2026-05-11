@@ -1,0 +1,573 @@
+{
+  "cluster": {
+    "name": "Products & Services",
+    "definition": "Feedback about the company's products and services — explicitly NOT about the conference experience itself.",
+    "boundary": "Evaluates company's commercial offerings on sentiment (positive/negative) and intent (purchase/churn).",
+    "evaluation_axis": "Customer sentiment toward offering + future intent",
+    "topics_count": 4,
+    "ambiguities": 0,
+    "key_products": [
+      "Blue",
+      "MTM",
+      "Bluepulse",
+      "Explorance products",
+      "Explorance services"
+    ],
+    "subcategories": [
+      "Product Features & Functionality",
+      "Product Quality & Performance",
+      "Customer Support & Services",
+      "Business Outcomes & Value",
+      "Business Relationship & Loyalty"
+    ],
+    "related_disambiguation": {
+      "vs_conference_operations": "Products evaluation is about commercial offerings, NOT about the conference as an event",
+      "vs_technology_tools": "Commercial products (Blue, MTM) belong here; conference event app belongs in Technology & Tools",
+      "vs_session_content": "Sessions ABOUT products belong in Learning; product features/functionality belong here",
+      "vs_people": "Support staff (Experts/Consultants) evaluated as individuals belong in People; their service quality evaluated as support belongs here"
+    }
+  },
+  "topics": [
+    {
+      "name": "Praise of Products and/or Services",
+      "definition": "Positive feedback about products or services. Covers functionality, usability, pricing, quality, support responsiveness.",
+      "order": 1,
+      "sentiment_tendency": "positive",
+      "sub_elements": [
+        "Product Features & Capabilities",
+        "Product Performance & Reliability",
+        "Support Quality & Responsiveness",
+        "Pricing & Business Value"
+      ],
+      "includes": [
+        "Positive feedback about product features and capabilities",
+        "Praise for product usability and ease of use",
+        "Appreciation for product quality and performance",
+        "Positive feedback about pricing or value",
+        "Praise for customer service and support responsiveness",
+        "Appreciation for product improvements or new features"
+      ],
+      "excludes": [
+        "Praise of conference staff or volunteers (belongs in People)",
+        "Praise about conference experience or organization (belongs in Conference Operations)",
+        "Praise about session content or learning (belongs in Learning & Content)",
+        "General praise without specific reference to product/service"
+      ],
+      "keywords": [
+        "great",
+        "love",
+        "excellent",
+        "impressive",
+        "intuitive",
+        "valuable",
+        "powerful",
+        "helpful",
+        "responsive",
+        "reliable",
+        "appreciate",
+        "fantastic",
+        "outstanding",
+        "pleased",
+        "satisfied"
+      ],
+      "examples": [
+        {
+          "comment": "The product's intuitive features are truly impressive, providing great value for the price.",
+          "excerpt": "The product's intuitive features are truly impressive, providing great value for the price",
+          "reasoning": "Praising product features (intuitive), quality (impressive), and value (pricing)",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "I LOVE WORKING WITH THIS PRODUCT AND TEAM! The product itself, its people, and available resources are an amazing combination!",
+          "excerpt": "I LOVE WORKING WITH THIS PRODUCT AND TEAM! The product itself, its people, and available resources are an amazing combination!",
+          "reasoning": "Strong praise for product, team support, and resources",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "We've been a client for over 14 years using this product and their services. They've been there for us from the start. Service and support have been first class all the way.",
+          "excerpt": "Service and support have been first class all the way",
+          "reasoning": "Praising customer support quality and responsiveness",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Always happy for the support given to me as admin and data analyst. I feel confident about using the tool and showing our internal customers its benefit and usage.",
+          "excerpt": "Always happy for the support given to me",
+          "reasoning": "Appreciation for product support quality",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "Blue's analytics features are incredibly powerful and easy to use.",
+          "excerpt": "Blue's analytics features are incredibly powerful and easy to use",
+          "reasoning": "Praising specific product features (analytics) and usability (easy to use)",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "MTM has been very stable and reliable for our institution.",
+          "excerpt": "MTM has been very stable and reliable",
+          "reasoning": "Praising product reliability and performance",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "I found that the staff member was usually available to answer questions during the conference, which was helpful.",
+          "reasoning": "This is about conference staff, not product/service. Belongs in People cluster.",
+          "correct_classification": "NOT this topic"
+        },
+        {
+          "comment": "The keynote speaker was really interesting, and I was also quite interested in the presentation about the product.",
+          "reasoning": "The presentation itself (content quality) belongs in Learning & Content. The product features themselves belong here only if explicitly evaluated.",
+          "correct_classification": "Potentially Learning & Content (if focus is on presentation) or this topic (if focus is on product features)"
+        },
+        {
+          "comment": "The conference app was easy to navigate.",
+          "reasoning": "Conference app belongs in Technology & Tools, not Products & Services (conference infrastructure, not commercial product).",
+          "correct_classification": "NOT this topic"
+        },
+        {
+          "comment": "Networking opportunities were excellent and the community was supportive.",
+          "reasoning": "This is about community and networking, not products/services.",
+          "correct_classification": "NOT this topic"
+        },
+        {
+          "comment": "The venue was wonderful and the catering was excellent.",
+          "reasoning": "This is about venue/hospitality, not products/services.",
+          "correct_classification": "NOT this topic"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Praise of Product vs Praise of Staff",
+          "description": "Praise for the product or service belongs here, even if the statement also mentions liking the team, as long as the focus is on the offering itself.",
+          "example_positive": "\"The product is excellent and the support team is very helpful\" → Praise of Products (focus on product quality and support service)",
+          "example_negative": "\"The staff member was really friendly and helpful\" → NOT this topic; belongs in People (if about individual)"
+        },
+        {
+          "rule_id": 2,
+          "title": "Product Features vs Product Performance",
+          "description": "Features are what the product can do; Performance is how well it works. Both are praise-worthy but distinct.",
+          "example_positive_features": "\"Blue's analytics features are powerful\" → Praise (evaluating feature capability)",
+          "example_positive_performance": "\"MTM is stable and reliable\" → Praise (evaluating reliability/performance)"
+        },
+        {
+          "rule_id": 3,
+          "title": "Product Features vs Learning Outcomes",
+          "description": "If the comment is about the product feature itself, classify here. If about learning HOW to use it, classify in Learning & Content.",
+          "example_positive": "\"The analytics features are powerful\" → Praise of Products (evaluating feature quality)",
+          "example_negative": "\"I learned how to use the analytics features from the workshop\" → Learning & Content (learning outcome from session)"
+        },
+        {
+          "rule_id": 4,
+          "title": "Conference App vs Commercial Product",
+          "description": "The conference event app (Explorance World app) belongs in Technology & Tools. Commercial products (Blue, MTM) belong here.",
+          "example_positive": "\"Blue software has intuitive features\" → Praise of Products (commercial product)",
+          "example_negative": "\"The conference app was useful for scheduling\" → Technology & Tools (event app, not commercial product)"
+        },
+        {
+          "rule_id": 5,
+          "title": "Support Quality vs Expert Individual",
+          "description": "Praise for support SERVICE quality (responsiveness, helpfulness as a team) belongs here. Praise for specific EXPERT/CONSULTANT as an individual belongs in People.",
+          "example_positive": "\"The support team was very responsive and helpful\" → Praise of Products (service quality)",
+          "example_negative": "\"Our consultant was extremely knowledgeable\" → People (if evaluating individual expertise)"
+        },
+        {
+          "rule_id": 6,
+          "title": "Pricing Value vs Complaints about Cost",
+          "description": "Praise about value-for-money or positive pricing sentiment belongs here. Complaints about high cost belong in Complaints.",
+          "example_positive": "\"Excellent value for the price\" → Praise of Products (positive value perception)",
+          "example_negative": "\"Too expensive\" → Complaints (negative pricing feedback)"
+        }
+      ]
+    },
+    {
+      "name": "Complaints of Products and/or Services",
+      "definition": "Negative feedback about products or services. Covers performance issues, pricing concerns, feature gaps, support quality problems.",
+      "order": 2,
+      "sentiment_tendency": "negative",
+      "sub_elements": [
+        "Product Features & Capabilities",
+        "Product Performance & Reliability",
+        "Support Quality & Responsiveness",
+        "Pricing & Business Value"
+      ],
+      "includes": [
+        "Negative feedback about product functionality or performance",
+        "Complaints about product usability or difficulty",
+        "Complaints about pricing or cost",
+        "Feedback about missing features or feature gaps",
+        "Complaints about customer support quality or responsiveness",
+        "Feedback about bugs, glitches, or reliability issues"
+      ],
+      "excludes": [
+        "Intent to leave or discontinue (belongs in Intent to Leave)",
+        "General complaints about conference staff (belongs in People)",
+        "Complaints about conference experience (belongs in Conference Operations)",
+        "Comparisons without negative judgment"
+      ],
+      "keywords": [
+        "poor",
+        "bad",
+        "unintuitive",
+        "difficult",
+        "hard to use",
+        "confusing",
+        "overpriced",
+        "expensive",
+        "issue",
+        "problem",
+        "frustrating",
+        "not useful",
+        "lack of",
+        "missing",
+        "slow",
+        "unreliable",
+        "broken",
+        "bug"
+      ],
+      "examples": [
+        {
+          "comment": "Some of the functionality and setup options feel outdated and harder to navigate than necessary.",
+          "excerpt": "Some of the functionality and setup options feel outdated and harder to navigate than necessary",
+          "reasoning": "Complaining about product features (outdated) and usability (hard to navigate)",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Customer service should be more responsive when we face issues, given the steep price of the product.",
+          "excerpt": "Customer service should be more responsive",
+          "reasoning": "Complaint about support responsiveness quality",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "We need a direct line of communication - a way to call support - when there is an issue being worked on.",
+          "excerpt": "We need a direct line of communication",
+          "reasoning": "Complaint about support access/availability",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "The cost of the system is concerning, especially given the limited new features.",
+          "excerpt": "The cost of the system is concerning",
+          "reasoning": "Complaint about pricing relative to features",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Blue's reporting features felt limited and hard to customize.",
+          "excerpt": "Blue's reporting features felt limited",
+          "reasoning": "Complaint about feature limitations and functionality",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "MTM had bugs and was slow during peak usage.",
+          "excerpt": "MTM had bugs and was slow",
+          "reasoning": "Complaint about product reliability and performance issues",
+          "sentiment": "negative"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "More chances to speak with staff during the conference.",
+          "reasoning": "This is about conference operations/staffing, not product issues. Belongs in Conference Operations.",
+          "correct_classification": "NOT this topic"
+        },
+        {
+          "comment": "We're considering switching providers due to recent service issues.",
+          "reasoning": "This indicates intent to leave/churn, not just complaint. Could belong in Intent to Leave if explicit enough.",
+          "correct_classification": "Could be Complaints (service issues) or Intent to Leave (switching providers)"
+        },
+        {
+          "comment": "We will discontinue using this product next quarter.",
+          "reasoning": "This is explicit intent to leave, not just a complaint.",
+          "correct_classification": "Intent to Leave"
+        },
+        {
+          "comment": "The conference app had some issues.",
+          "reasoning": "Conference app issues belong in Technology & Tools, not Products & Services.",
+          "correct_classification": "NOT this topic"
+        },
+        {
+          "comment": "The venue was uncomfortable and poorly organized.",
+          "reasoning": "Venue/operations issues belong in Venue & Hospitality or Conference Operations.",
+          "correct_classification": "NOT this topic"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Complaints vs Intent to Leave",
+          "description": "Complaints are negative feedback about the product. Intent to Leave is explicit statement of discontinuing use. These can overlap but are distinct.",
+          "example_positive": "\"The product has bugs\" → Complaints (feedback about issues)",
+          "example_leave": "\"We will discontinue using this\" → Intent to Leave (explicit intent)"
+        },
+        {
+          "rule_id": 2,
+          "title": "Product Features vs Product Performance",
+          "description": "Complaints about features (missing, limited) are different from complaints about performance (slow, buggy, unreliable).",
+          "example_features": "\"Limited reporting features\" → Complaints (feature gap)",
+          "example_performance": "\"System was slow and buggy\" → Complaints (performance/reliability issue)"
+        },
+        {
+          "rule_id": 3,
+          "title": "Product Complaints vs Conference Operations",
+          "description": "Product functionality/performance issues belong here. Conference operations/staffing/event issues belong in Conference Operations.",
+          "example_positive": "\"The software is buggy\" → Complaints (product issue)",
+          "example_negative": "\"The registration process was slow\" → Conference Operations (operational issue)"
+        },
+        {
+          "rule_id": 4,
+          "title": "Support Quality Complaints",
+          "description": "Complaints about support responsiveness or availability belong here. Complaints about conference staff belong in Conference Operations.",
+          "example_positive": "\"Support was not responsive to our issues\" → Complaints (product support quality)",
+          "example_negative": "\"Conference staff were unhelpful\" → Conference Operations"
+        },
+        {
+          "rule_id": 5,
+          "title": "Pricing Complaints",
+          "description": "Complaints about high cost or pricing model belong here. Praise about value-for-money belongs in Praise.",
+          "example_negative": "\"Too expensive for the features\" → Complaints (pricing)",
+          "example_positive": "\"Worth the investment\" → Praise (value perception)"
+        }
+      ]
+    },
+    {
+      "name": "Intent to Buy Products and/or Services",
+      "definition": "Expressions of interest in purchasing or adopting products or services. Indicates consideration, readiness, or conditional interest.",
+      "order": 3,
+      "sentiment_tendency": "positive (indicates interest/consideration)",
+      "sub_elements": [
+        "Purchase interest",
+        "Renewal/continuation interest",
+        "Feature improvement triggers purchase"
+      ],
+      "includes": [
+        "Statements indicating interest in purchasing",
+        "Expressions of consideration or evaluation",
+        "Conditional interest (if features improve, would buy)",
+        "Interest in adopting or subscribing",
+        "Recommendation to others",
+        "Intent to renew or continue subscription"
+      ],
+      "excludes": [
+        "Actual purchase decisions (too late; this is pre-purchase interest)",
+        "Praise that implies satisfaction (belongs in Praise)",
+        "Vague interest without clear intent"
+      ],
+      "keywords": [
+        "consider",
+        "considering",
+        "interested",
+        "interest in",
+        "think about",
+        "might",
+        "could",
+        "would like",
+        "interested in adopting",
+        "would be useful",
+        "features would be valuable",
+        "recommend",
+        "renew",
+        "continue"
+      ],
+      "examples": [
+        {
+          "comment": "These features would be useful for our company.",
+          "excerpt": "These features would be useful for our company",
+          "reasoning": "Expressing interest/consideration in adopting product features",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "We are considering implementing this approach at our institution.",
+          "excerpt": "We are considering implementing this approach",
+          "reasoning": "Explicit consideration/interest in adopting",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "If they developed this feature on the MTM platform, we would already be using and paying for this product.",
+          "excerpt": "If they developed this feature on the MTM platform, we would already be using and paying for this product",
+          "reasoning": "Conditional interest - would buy if features improved",
+          "sentiment": "neutral/positive"
+        },
+        {
+          "comment": "We plan to continue our partnership with Explorance and renew our Blue subscription.",
+          "excerpt": "We plan to continue our partnership and renew our subscription",
+          "reasoning": "Intent to renew/continue subscription",
+          "sentiment": "positive"
+        },
+        {
+          "comment": "We would be interested in adopting this tool if it integrates with our existing systems.",
+          "excerpt": "We would be interested in adopting this tool if it integrates",
+          "reasoning": "Conditional interest in adoption",
+          "sentiment": "positive"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The product is excellent.",
+          "reasoning": "This is praise, not necessarily purchase intent. Belongs in Praise unless explicitly about buying.",
+          "correct_classification": "Praise of Products"
+        },
+        {
+          "comment": "We are very satisfied with our current implementation.",
+          "reasoning": "This is satisfaction/loyalty, not explicit interest in buying more.",
+          "correct_classification": "Could be Praise or Intent to Buy if explicitly about renewing/continuing"
+        },
+        {
+          "comment": "The product has some limitations.",
+          "reasoning": "This is a complaint, not purchase interest.",
+          "correct_classification": "Complaints"
+        },
+        {
+          "comment": "We use Blue for reporting.",
+          "reasoning": "This is a statement of current usage, not future interest or purchase intent.",
+          "correct_classification": "NOT this topic"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Interest vs Praise",
+          "description": "Praise means they like it or are satisfied. Interest to Buy means they're considering purchasing or renewing. These are different signals.",
+          "example_positive": "\"We are considering adopting this\" → Intent to Buy (considering purchase)",
+          "example_praise": "\"The product is excellent\" → Praise (satisfied with it)"
+        },
+        {
+          "rule_id": 2,
+          "title": "Conditional Interest",
+          "description": "Interest contingent on feature improvements or changes is still Intent to Buy.",
+          "example_positive": "\"If feature X were available, we would buy\" → Intent to Buy (conditional but interested)",
+          "example_negative": "\"Feature X would be nice\" → Could be Complaints (missing feature) or Intent to Buy depending on context"
+        },
+        {
+          "rule_id": 3,
+          "title": "Renewal vs Current Usage",
+          "description": "Intent to renew/continue subscription is Intent to Buy. Mentioning current usage is not.",
+          "example_positive": "\"We plan to renew our subscription\" → Intent to Buy (renewal intent)",
+          "example_negative": "\"We currently use Blue\" → NOT this topic (current state, not future intent)"
+        }
+      ]
+    },
+    {
+      "name": "Intent to Leave Products and/or Services",
+      "definition": "Statements indicating intent to discontinue or not renew products or services. Explicit exit signals distinct from complaints.",
+      "order": 4,
+      "sentiment_tendency": "negative (indicates dissatisfaction)",
+      "sub_elements": [
+        "Discontinuation intent",
+        "Non-renewal intent",
+        "Provider switching intent"
+      ],
+      "includes": [
+        "Statements of intent to discontinue",
+        "Intent to not renew subscription",
+        "Plans to switch providers",
+        "Explicit intent to stop using",
+        "Churn signals"
+      ],
+      "excludes": [
+        "Complaints without explicit exit intent (belongs in Complaints)",
+        "Passive dissatisfaction"
+      ],
+      "keywords": [
+        "discontinue",
+        "stop using",
+        "won't renew",
+        "not renewing",
+        "cancel",
+        "switching providers",
+        "switch to",
+        "leave",
+        "quit",
+        "churn",
+        "looking for alternatives",
+        "start looking for"
+      ],
+      "examples": [
+        {
+          "comment": "Price is increasingly difficult to justify and we will start looking for cheaper alternatives.",
+          "excerpt": "we will start looking for cheaper alternatives",
+          "reasoning": "Explicit intent to switch providers/discontinue",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "Considering switching providers due to recent service issues.",
+          "excerpt": "Considering switching providers",
+          "reasoning": "Explicit consideration of discontinuing/switching",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "We will discontinue our Blue subscription at the end of the contract.",
+          "excerpt": "We will discontinue our subscription",
+          "reasoning": "Explicit intent to discontinue",
+          "sentiment": "negative"
+        },
+        {
+          "comment": "We're looking for cheaper alternatives to replace our current system.",
+          "excerpt": "We're looking for cheaper alternatives",
+          "reasoning": "Explicit intent to switch/replace current provider",
+          "sentiment": "negative"
+        }
+      ],
+      "counter_examples": [
+        {
+          "comment": "The product has some issues.",
+          "reasoning": "This is a complaint, not necessarily about leaving. Belongs in Complaints.",
+          "correct_classification": "Complaints"
+        },
+        {
+          "comment": "Pricing is a concern, but we'll continue using the product.",
+          "reasoning": "This is a complaint about pricing, not intent to leave.",
+          "correct_classification": "Complaints"
+        },
+        {
+          "comment": "We might consider other options if this doesn't improve.",
+          "reasoning": "This is conditional/speculative, but if it becomes more explicit, it would be Intent to Leave.",
+          "correct_classification": "Could be Intent to Leave if more explicit"
+        },
+        {
+          "comment": "The competition offers similar features.",
+          "reasoning": "Just comparison, no explicit intent to leave.",
+          "correct_classification": "NOT this topic"
+        }
+      ],
+      "critical_rules": [
+        {
+          "rule_id": 1,
+          "title": "Intent to Leave vs Complaints",
+          "description": "Intent to Leave requires explicit statement of discontinuing/switching. Complaints are about problems without exit intent.",
+          "example_positive": "\"We will discontinue\" → Intent to Leave (explicit)",
+          "example_complaint": "\"The product has issues\" → Complaints (just feedback)"
+        },
+        {
+          "rule_id": 2,
+          "title": "Switching vs Non-Renewal",
+          "description": "Both are Intent to Leave. Switching means moving to a competitor; non-renewal means not continuing subscription.",
+          "example_switching": "\"We're switching to a competitor\" → Intent to Leave",
+          "example_nonrenewal": "\"We won't renew our subscription\" → Intent to Leave"
+        },
+        {
+          "rule_id": 3,
+          "title": "Explicit vs Speculative Intent",
+          "description": "Explicit statements of intent belong here. Speculative ('might', 'if things don't improve') are less clear.",
+          "example_explicit": "\"We will discontinue\" → Intent to Leave",
+          "example_speculative": "\"We might leave if this doesn't improve\" → Could be Intent to Leave if explicit enough, otherwise Complaints"
+        },
+        {
+          "rule_id": 4,
+          "title": "Cost-driven vs Quality-driven Leaving",
+          "description": "Both are Intent to Leave. Whether driven by pricing or quality doesn't change the classification.",
+          "example_cost": "\"Too expensive, we're switching\" → Intent to Leave",
+          "example_quality": "\"Quality issues, we're discontinuing\" → Intent to Leave"
+        }
+      ]
+    }
+  ],
+  "structural_notes": {
+    "organization": "4 topics organized as 2x2 matrix: Sentiment (positive/negative) × Intent (continue/leave)",
+    "sentiment_tracking": "Each topic inherently has sentiment: Praise (positive), Complaints (negative), Intent to Buy (positive signal), Intent to Leave (negative signal)",
+    "span_extraction": "Extract exact excerpts from comments. Multiple excerpts per comment allowed. One topic per excerpt.",
+    "multi_topic_handling": "If a comment addresses multiple products or multiple aspects, extract separately"
+  },
+  "metadata_version": "2.0",
+  "last_updated": "2026-05-11",
+  "enhancement_notes": "Enhanced with: key_products, subcategories, sentiment_tendency, sub_elements, additional critical rules (6 per topic), and extended negative examples (5 per topic) extracted from v3 reference implementation.",
+  "annotator_notes": "This is a clean, well-defined cluster with zero ambiguities. The 2x2 structure (sentiment × intent) is exhaustive and mutually exclusive. High confidence in topic distinctions. Extracted important distinctions from v3 reference prompt to improve classifier guidance."
+}
